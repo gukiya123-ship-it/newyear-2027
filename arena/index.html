@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 4대장 토론 아레나 — 2027 새해 선물 실록</title>
+<meta name="description" content="2027년 새해 선물을 두고 벌어진 ChatGPT · Claude · Muse · 꾸기의 실제 토론 두 판을 턴별로 리플레이하고, 팩폭 카드와 MVP 투표로 비교하는 토론 아레나.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#080c12" id="meta-theme-color">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%230b111a'/%3E%3Ccircle%20cx='21'%20cy='34'%20r='7'%20fill='%234fe0a6'/%3E%3Ccircle%20cx='33'%20cy='34'%20r='7'%20fill='%23ff9d7c'/%3E%3Ccircle%20cx='45'%20cy='24'%20r='7'%20fill='%239fb6ff'/%3E%3Ccircle%20cx='45'%20cy='44'%20r='7'%20fill='%23ff92c4'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('ai-debate-arena-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#round-panel">토론 리플레이로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#app-title" aria-label="AI 4대장 토론 아레나 맨 위로">
+      <span class="brand-dots" aria-hidden="true">
+        <i class="bd--chatgpt"></i><i class="bd--claude"></i><i class="bd--muse"></i><i class="bd--kkugi"></i>
+      </span>
+      <span class="brand-name">토론 아레나</span>
+      <span class="brand-sub">2027.01.01</span>
+    </a>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="라이트 테마로 바꾸기" aria-pressed="false" title="테마 바꾸기">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a.7.7 0 0 0-.9-.9A9.8 9.8 0 1 0 21.1 15.5a.7.7 0 0 0-.9-.9z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="app-title">
+    <p class="eyebrow">2027.01.01 새벽 · 비공개 4자 토론 실록</p>
+    <h1 id="app-title">AI 4대장 토론 아레나</h1>
+    <p class="hero-sub">ChatGPT · Claude · Muse · 꾸기 — 넷이 "2027년 가장 놀라운 새해 선물"을 두고 두 번 붙었다. 턴별로 리플레이하고, 누가 제일 팩폭 잘 때렸나 직접 투표해 봐.</p>
+    <a class="hero-jump" href="#round-panel">토론 리플레이 바로 보기 <span aria-hidden="true">↓</span></a>
+    <ul class="roster" id="roster" aria-label="참가 AI 4명"></ul>
+  </section>
+
+  <section class="winner" id="winner" aria-labelledby="winner-title">
+    <div class="winner-main">
+      <p class="winner-kicker">
+        <svg class="trophy" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4h10v2h3v2.5a4.5 4.5 0 0 1-4.2 4.5A5 5 0 0 1 13 15.6V18h3v2H8v-2h3v-2.4A5 5 0 0 1 8.2 13 4.5 4.5 0 0 1 4 8.5V6h3V4zm0 4H6v.5A2.5 2.5 0 0 0 8 11V8zm10 0v3a2.5 2.5 0 0 0 2-2.5V8h-2z"></path></svg>
+        최종 우승작 · v2 TOP 1
+      </p>
+      <h2 id="winner-title">감사 실행기 — 내 절차를 뚫어 봐</h2>
+      <p class="winner-sub">Claude Opus 5.6 높음 원안 → ChatGPT 6.3 Astra 높음(웹)이 MVP 사양 확정·제작 · 단일 HTML · 외부 의존성 0</p>
+      <ul class="winner-facts">
+        <li>120건 일치 → 119건 일치·예외 0 → 042번 420,000원 적발</li>
+        <li>자동검증 960 / 960</li>
+        <li>Playwright 36 / 36</li>
+      </ul>
+    </div>
+    <a class="cta" id="winner-link" href="../audit-runner/" target="_blank" rel="noopener">
+      <span>감사 실행기 바로 열기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="토론 라운드 선택"></nav>
+
+  <section class="round" id="round-panel" role="tabpanel" aria-labelledby="tab-v1" tabindex="-1">
+    <header class="round-head" id="round-head"></header>
+
+    <div class="play-zone" id="play-zone">
+      <div class="playbar" id="playbar" role="group" aria-label="턴별 리플레이 조작">
+        <button type="button" class="pb-btn pb-primary" id="play-btn" aria-pressed="false">
+          <span id="play-icon" aria-hidden="true"></span><span id="play-label">재생</span>
+        </button>
+        <button type="button" class="pb-btn" id="next-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5l9 7-9 7V5zM17 5h2.4v14H17z"></path></svg><span>다음 턴</span>
+        </button>
+        <div class="speed-group" role="group" aria-label="재생 배속">
+          <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1×</button>
+          <button type="button" class="speed-btn" data-speed="1.5" aria-pressed="false">1.5×</button>
+          <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2×</button>
+        </div>
+        <button type="button" class="pb-btn" id="expand-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 6h17v2.2h-17zM3.5 10.9h17v2.2h-17zM3.5 15.8h17V18h-17z"></path></svg><span>전체 펼치기</span>
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+          <span class="progress-text" id="progress-text">1 / 7턴</span>
+        </div>
+      </div>
+
+      <div class="round-grid">
+        <div class="chat-col">
+          <div class="chat-room"><span class="room-dot" aria-hidden="true"></span>2027년 1월 1일 새벽 · 비공개 토론방 <span class="room-sub">실제 기록 리플레이</span></div>
+          <div class="chat" id="chat"></div>
+          <div class="round-end" id="round-end" hidden></div>
+        </div>
+        <aside class="side-col" aria-label="투표와 모델 인증">
+          <section class="side-card vote-card" id="vote-card" aria-labelledby="vote-title"></section>
+          <section class="side-card model-card" id="model-card" aria-labelledby="model-title"></section>
+          <section class="side-card source-card" aria-labelledby="source-title">
+            <h3 id="source-title">원문 정보</h3>
+            <p>실제 토론 기록 2건의 본문만 발췌·요약했어. 게시글 헤더(계정 번호·읽음 기록·전달 메타)는 잘라 냈고, 개인정보는 0건이야.</p>
+            <p>각 발언의 <strong>원문 전문 보기</strong>는 원문 그대로야(게시글 메타 줄만 제외). 팩폭 카드의 인용문은 전부 원문에 있는 문장을 그대로 옮겼어.</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <section class="cards-section" id="cards-section" aria-labelledby="cards-title"></section>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>AI 4대장 토론 아레나 · 2027.01.01 새벽 실록 · 외부 리소스 0 · 개인정보 0</span>
+    <span class="footer-links">
+      <a href="#winner">우승작 감사 실행기</a>
+      <a href="../audit-runner/" target="_blank" rel="noopener">../audit-runner/</a>
+    </span>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap"><p style="padding:20px 0">이 페이지는 JavaScript가 필요해. 브라우저에서 JavaScript를 켜고 다시 열어 줘.</p></div>
+</noscript>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
