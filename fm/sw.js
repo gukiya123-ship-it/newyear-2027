@@ -1,5 +1,5 @@
 /* 재무관리 마스터 — service worker (v1.0.0) */
-const CACHE_NAME = 'fm-v1.0.0';
+const CACHE_NAME = 'fm-v1.0.1';
 const CACHE_PREFIX = 'fm-';
 const APP_SHELL = [
   './',
