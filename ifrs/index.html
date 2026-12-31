@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중급회계 마스터 — CPA 2차 핵심 함정·분개·계산</title>
+<meta name="description" content="CPA 2차 중급회계 12단원 핵심 함정, 정석 분개·회계처리, 말문제 키워드, 2027 현금흐름표 개정 포인트, 실전 5분 OX 퀴즈와 전환사채·감가상각 검산 계산기를 오프라인에서도 쓰는 학습 PWA.">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="중급회계 마스터">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <div class="top-shell" id="topShell">
+    <header class="appbar">
+      <div class="brand">
+        <img class="brand-logo" src="./icons/icon-192.png" alt="" width="40" height="40">
+        <div class="brand-text">
+          <h1>중급회계 마스터</h1>
+          <p>CPA 2차 핵심 함정·분개·계산</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="설정·백업" title="설정·백업">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="tabs" id="tabbar" aria-label="주요 메뉴">
+      <button class="tab" type="button" data-tab="home" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="tab tab-ifrs" type="button" data-tab="ifrs" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M9 7.5h6M9 11h4"/></svg>
+        <span>중급회계</span>
+      </button>
+      <button class="tab tab-calc" type="button" data-tab="calc" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg>
+        <span>계산기</span>
+      </button>
+      <button class="tab" type="button" data-tab="quiz" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span>퀴즈<span class="hide-sm">·테스트</span></span>
+      </button>
+      <button class="tab" type="button" data-tab="review" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg>
+        <span>오답·찜</span>
+      </button>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="view" id="view-home" data-view="home" aria-label="홈 요약"></section>
+
+    <section class="view view-ifrs" id="view-ifrs" data-view="ifrs" aria-label="중급회계 카드"></section>
+
+    <section class="view view-calc" id="view-calc" data-view="calc" aria-label="검산 계산기"></section>
+
+    <section class="view" id="view-quiz" data-view="quiz" aria-label="퀴즈·테스트"></section>
+
+    <section class="view" id="view-review" data-view="review" aria-label="오답·찜"></section>
+  </main>
+
+  <!-- 카드 상세 모달 -->
+  <div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-backdrop" data-close="cardModal"></div>
+    <div class="modal-sheet" id="cardSheet">
+      <div class="modal-head" id="cardModalHead"></div>
+      <div class="modal-scroll" id="cardModalBody"></div>
+      <div class="modal-foot" id="cardModalFoot"></div>
+    </div>
+  </div>
+
+  <!-- 설정 모달 -->
+  <div class="modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-backdrop" data-close="settingsModal"></div>
+    <div class="modal-sheet" id="settingsSheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="settingsTitle">설정 · 백업</h2>
+        <button class="icon-btn small" type="button" data-close="settingsModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-scroll" id="settingsBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+</div>
+<script src="./data.js"></script>
+<script src="./calc.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

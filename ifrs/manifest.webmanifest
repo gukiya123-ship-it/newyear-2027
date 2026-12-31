@@ -1,0 +1,25 @@
+{
+  "name": "중급회계 마스터",
+  "short_name": "중급회계 마스터",
+  "description": "CPA 2차 중급회계 12단원 핵심 함정·정석 분개·말문제 키워드·2027 현금흐름표 개정 포인트, 실전 5분 OX 퀴즈, 전환사채·감가상각 검산 계산기를 오프라인에서도 쓰는 학습 PWA.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fb",
+  "theme_color": "#f4f6fb",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "중급회계 카드", "short_name": "중급 카드", "description": "중급회계 핵심 카드 열기", "url": "./#ifrs", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "검산 계산기", "short_name": "계산기", "description": "전환사채 상각표·감가상각 비교기 열기", "url": "./#calc", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "실전 5분 미니 퀴즈", "short_name": "5분 퀴즈", "description": "함정 OX 10문제 5분 퀴즈 시작", "url": "./#quiz", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
