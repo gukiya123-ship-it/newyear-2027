@@ -4,7 +4,7 @@
 
 ## 라이브
 
-- https://gukiya123-ship-it.github.io/newyear-2027/fda/
+- GitHub Pages `newyear-2027` 저장소의 **`fda/`** 하위 경로 (PWA 설치·오프라인 사용 가능)
 
 ## 공식 시험 정보 (2027-01-01 확인 · 출처 fda.kicpa.or.kr)
 
