@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="HANIL 회계법인 감사본부 1년차의 첫 출근 5일. 10개 사건으로 배우는 회계감사 시뮬레이션 게임.">
+<title>첫 출근 · HANIL 감사본부 시뮬레이션</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1426'/%3E%3Cpath d='M18 46V18h7v11h14V18h7v28h-7V35H25v11z' fill='%234fd1c5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#080d19;
+  --bg-2:#0c1324;
+  --panel:#111a2e;
+  --panel-2:#0d1527;
+  --line:#22304f;
+  --line-soft:#1a2540;
+  --text:#e9effb;
+  --muted:#93a4c3;
+  --faint:#68799a;
+  --q:#4fd1c5;
+  --t:#a78bfa;
+  --s:#fbbf24;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --bad:#f87171;
+  --accent:#58a6ff;
+  --gold:#fcd34d;
+  --shadow:0 20px 50px rgba(0,0,0,.45);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1100px 620px at 85% -10%, rgba(79,209,197,.10), transparent 62%),
+    radial-gradient(900px 520px at -10% 12%, rgba(167,139,250,.11), transparent 62%),
+    radial-gradient(800px 600px at 50% 110%, rgba(88,166,255,.07), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.65;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none !important}
+button{font-family:inherit}
+.ic{width:18px;height:18px;flex:0 0 auto;display:inline-block}
+.screen{display:none}
+.screen.active{display:block}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ───── brand bar ───── */
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#04201d;background:linear-gradient(135deg,#5eead4,#38bdf8);letter-spacing:-.5px;flex:0 0 auto}
+.brand-name{font-weight:800;letter-spacing:.14em;font-size:14px;line-height:1.2}
+.brand-sub{font-size:11px;color:var(--muted);line-height:1.3}
+.icon-btn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#b9c8e6;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s;flex:0 0 auto}
+.icon-btn:hover{background:rgba(255,255,255,.08);border-color:#3b5a8f}
+body.muted .mute-btn .ic-on{display:none}
+body:not(.muted) .mute-btn .ic-off{display:none}
+
+/* ───── buttons ───── */
+.btn{appearance:none;border:1px solid transparent;color:inherit;cursor:pointer;border-radius:14px;padding:13px 18px;font-weight:800;font-size:15.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,filter .2s,background .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;line-height:1.3}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.choice:focus-visible,.icon-btn:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.btn.primary{background:linear-gradient(180deg,#4be0cf,#1fa8c9);color:#03201f;box-shadow:0 10px 26px rgba(45,212,191,.26)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.big{width:100%;padding:17px 20px;font-size:17.5px;border-radius:16px}
+.btn.wide{width:100%}
+.btn.ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);border-color:#3b5a8f}
+
+/* ───── start screen ───── */
+.start-wrap{padding-bottom:44px}
+.hero{padding:26px 0 6px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#7dd3fc;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);padding:5px 12px;border-radius:99px}
+.hero h1{font-size:clamp(46px,13vw,76px);line-height:1.04;margin:16px 0 6px;letter-spacing:-.035em;font-weight:900;background:linear-gradient(180deg,#ffffff 20%,#a9bbe2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(15px,4.1vw,18px);color:#c7d3ec;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
+.hero-desc{font-size:15px;line-height:1.8;color:#a9b9d6;margin:0 0 22px}
+.hero-cta{display:grid;gap:10px}
+.best-box{margin-top:12px;display:flex;align-items:center;gap:10px;background:rgba(252,211,77,.06);border:1px solid rgba(252,211,77,.25);border-radius:13px;padding:10px 13px;font-size:13.5px;color:#fde68a}
+.best-box strong{font-weight:900;font-variant-numeric:tabular-nums}
+.best-box .bb-sub{color:#c8b777;font-weight:600}
+
+.how{margin-top:34px}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px;color:#e9effb}
+.sec-title::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,#5eead4,#38bdf8);flex:0 0 auto}
+.sec-sub{margin:-4px 0 12px;font-size:13.5px;color:var(--muted)}
+.stat-cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.stat-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 15px;display:flex;gap:12px;align-items:flex-start}
+.sc-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto}
+.sc-ic.q{background:rgba(79,209,197,.12);color:var(--q)}
+.sc-ic.t{background:rgba(167,139,250,.12);color:var(--t)}
+.sc-ic.s{background:rgba(251,191,36,.12);color:var(--s)}
+.stat-card h3{margin:0 0 3px;font-size:14.5px;font-weight:800}
+.stat-card p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+.how-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.how-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.65;color:#c3d0ea}
+.how-list .dot{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(88,166,255,.12);color:#7dd3fc;margin-top:1px}
+.how-list .dot .ic{width:13px;height:13px}
+.disclaim{margin-top:28px;font-size:12px;line-height:1.7;color:var(--faint);border-top:1px solid var(--line-soft);padding-top:14px}
+
+/* ───── HUD ───── */
+.hud{position:sticky;top:0;z-index:30;background:rgba(8,13,25,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.hud-inner{max-width:760px;margin:0 auto;padding:10px 14px 11px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand right" "days days" "stats stats"}
+.hud-brand{grid-area:brand;display:flex;align-items:center;gap:8px;min-width:0}
+.hud-brand .logo{width:28px;height:28px;font-size:14px;border-radius:8px}
+.hud-brand-name{font-size:12px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.hud-brand-sub{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.hud-right{grid-area:right;display:flex;align-items:center;gap:8px}
+.turn-count{font-size:12.5px;font-weight:700;color:#b9c8e6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-right .icon-btn{width:32px;height:32px;border-radius:9px}
+.hud-right .icon-btn .ic{width:16px;height:16px}
+.days{grid-area:days;display:flex;gap:5px}
+.day{flex:1 1 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--faint);border:1px solid var(--line-soft);border-radius:8px;padding:2px 0;background:rgba(255,255,255,.02);white-space:nowrap}
+.day.done{color:#9fb3d6;border-color:#24365a;background:rgba(88,166,255,.07)}
+.day.now{color:#04201d;background:linear-gradient(180deg,#5eead4,#2bb8c9);border-color:transparent}
+.stats{grid-area:stats;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.stat{position:relative;background:rgba(255,255,255,.028);border:1px solid var(--line-soft);border-radius:11px;padding:6px 8px 7px;min-width:0}
+.stat-top{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden}
+.stat-top .ic{width:12px;height:12px}
+.stat-num{margin-left:auto;font-size:15.5px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--text)}
+.stat.q .stat-top .ic{color:var(--q)}
+.stat.t .stat-top .ic{color:var(--t)}
+.stat.s .stat-top .ic{color:var(--s)}
+.stat.q .stat-num{color:var(--q)}
+.stat.t .stat-num{color:#c4b5fd}
+.stat.s .stat-num{color:#fcd34d}
+.stat-num.pop{animation:numpop .45s ease}
+@keyframes numpop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;border-radius:99px;width:0%;transition:width .65s cubic-bezier(.2,.8,.2,1)}
+.stat.q .bar-fill{background:linear-gradient(90deg,#22a7b8,#5eead4)}
+.stat.t .bar-fill{background:linear-gradient(90deg,#7c5cd6,#b9a2ff)}
+.stat.s .bar-fill{background:linear-gradient(90deg,#d9900c,#fcd34d)}
+.stat-delta{position:absolute;right:6px;top:-15px;font-size:12px;font-weight:900;padding:1px 6px;border-radius:99px;background:#0d1527;border:1px solid var(--line);opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat-delta.show{opacity:1;transform:translateY(0)}
+.stat-delta.pos{color:#6ee7b7;border-color:rgba(52,211,153,.4)}
+.stat-delta.neg{color:#fca5a5;border-color:rgba(248,113,113,.4)}
+
+@media(max-width:380px){
+  .hud-inner{padding:9px 10px 10px}
+  .stats{gap:5px}
+  .stat{padding:6px 6px 7px}
+  .stat-top{font-size:10px;gap:3px}
+  .stat-top .ic{width:11px;height:11px}
+  .stat-num{font-size:14px}
+  .game-wrap{padding-left:10px;padding-right:10px}
+}
+
+@media(min-width:900px){
+  .hud-inner{max-width:860px;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"brand days stats right";align-items:center;gap:14px;padding:18px 16px 12px}
+  .days{gap:4px}
+  .day{flex:0 0 auto;padding:2px 9px}
+  .stats{margin-top:0}
+  .stat-delta{top:-16px}
+  .game-wrap{max-width:860px}
+}
+
+/* ───── game card ───── */
+.game-wrap{padding:16px 14px 46px;max-width:760px;margin:0 auto}
+@media(min-width:600px){.game-wrap{padding:20px 16px 56px}}
+.card{position:relative;background:linear-gradient(180deg,#131c33 0%,#0f1729 100%);border:1px solid var(--line);border-radius:var(--r);padding:20px 16px 20px;box-shadow:var(--shadow)}
+@media(min-width:600px){.card{padding:26px 28px}}
+.case-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#b9c8e6;white-space:nowrap}
+.chip.case{color:#7dd3fc;border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.08);font-variant-numeric:tabular-nums}
+.chip.time{color:#9fb3d6;font-variant-numeric:tabular-nums}
+.chip.client{color:#fcd34d;border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.07)}
+.chip.topic{color:#c4b5fd;border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08)}
+.case-title{font-size:clamp(22px,5.6vw,29px);line-height:1.3;font-weight:900;letter-spacing:-.025em;margin:2px 0 14px;color:#fff}
+.scene p{margin:0 0 11px;color:#d5def2;font-size:15.5px;line-height:1.78}
+.scene p:last-child{margin-bottom:0}
+
+.evidence{margin:18px 0 2px;background:#0a1222;border:1px solid var(--line-soft);border-left:3px solid #38bdf8;border-radius:0 12px 12px 0;padding:12px 13px}
+.evidence-title{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#7dd3fc;margin-bottom:8px}
+.evidence-title .ic{width:13px;height:13px}
+.evidence ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.evidence li{position:relative;padding-left:12px;font-size:13.5px;line-height:1.6;color:#c3d0ea;font-variant-numeric:tabular-nums}
+.evidence li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;border-radius:50%;background:#38507d}
+
+.qbox{margin:20px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
+.q-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--faint)}
+.q-text{font-size:16.5px;font-weight:800;line-height:1.55;margin:5px 0 0;color:#fff;letter-spacing:-.01em}
+
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{appearance:none;text-align:left;font:inherit;color:var(--text);cursor:pointer;display:flex;gap:11px;align-items:flex-start;width:100%;background:#131d35;border:1px solid var(--line);border-radius:14px;padding:13px 13px;transition:border-color .15s,background .15s,transform .1s;line-height:1.6;font-size:14.5px;font-weight:500}
+.choice:hover{border-color:#3b5a8f;background:#18243f}
+.choice:active{transform:scale(.995)}
+.choice .key{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#9fb3d6;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-top:1px;transition:all .15s}
+.choice:hover .key{color:#04201d;background:#5eead4;border-color:transparent}
+.choices.done .choice{cursor:default;pointer-events:none}
+.choices.done .choice:not(.picked){opacity:.38}
+.choice.picked{border-color:#5eead4;background:rgba(94,234,212,.08);opacity:1}
+.choice.picked .key{color:#04201d;background:#5eead4;border-color:transparent}
+
+/* ───── feedback ───── */
+.feedback{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px;animation:fadeUp .32s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fb-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:10px}
+.verdict{display:inline-flex;align-items:center;gap:5px;font-weight:900;font-size:12.5px;padding:5px 12px;border-radius:99px;letter-spacing:.01em}
+.verdict .ic{width:13px;height:13px}
+.verdict.best{color:#052e22;background:linear-gradient(180deg,#6ee7b7,#34d399)}
+.verdict.partial{color:#3b2503;background:linear-gradient(180deg,#fcd34d,#f59e0b)}
+.verdict.wrong{color:#3b0707;background:linear-gradient(180deg,#fca5a5,#f87171)}
+.deltas{display:flex;flex-wrap:wrap;gap:5px}
+.dchip{font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums;border:1px solid transparent;white-space:nowrap}
+.dchip.up{color:#6ee7b7;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.25)}
+.dchip.down{color:#fca5a5;background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.25)}
+.dchip.zero{color:#94a3b8;background:rgba(148,163,184,.08);border-color:rgba(148,163,184,.2)}
+.picked-line{font-size:12.5px;line-height:1.6;color:var(--faint);margin:0 0 10px}
+.picked-line b{color:#a9b9d6;font-weight:700}
+.note-banner{display:flex;gap:7px;align-items:center;font-size:12.5px;font-weight:800;padding:8px 11px;border-radius:10px;margin:0 0 9px;line-height:1.5}
+.note-banner .ic{width:14px;height:14px}
+.note-banner.bonus{color:#fcd34d;background:rgba(252,211,77,.08);border:1px solid rgba(252,211,77,.25)}
+.note-banner.burnout{color:#fca5a5;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25)}
+
+.quote{display:flex;gap:11px;margin:11px 0;background:#0b1324;border:1px solid var(--line-soft);border-radius:14px;padding:13px 13px}
+.avatar{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#04201d;background:linear-gradient(135deg,#93c5fd,#60a5fa)}
+.avatar.manager{background:linear-gradient(135deg,#c4b5fd,#a78bfa)}
+.avatar.partner{background:linear-gradient(135deg,#fcd34d,#f59e0b)}
+.speaker{font-size:12px;font-weight:800;color:#b9c8e6;margin-bottom:2px}
+.speaker small{font-weight:600;color:var(--faint);margin-left:4px}
+.quote-text{margin:0;font-size:14.5px;line-height:1.72;color:#dbe4f6}
+
+.point{background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.22);border-radius:14px;padding:13px 13px;margin:11px 0 15px}
+.point-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7dd3fc;margin-bottom:6px}
+.point-head .ic{width:15px;height:15px}
+.std-tag{font-size:10.5px;font-weight:800;color:#93c5fd;border:1px solid rgba(147,197,253,.3);border-radius:99px;padding:2px 8px;margin-left:auto;white-space:nowrap}
+.point p{margin:0;font-size:14.5px;line-height:1.74;color:#dbe6f8}
+
+/* ───── ending ───── */
+.end-wrap{padding-bottom:48px}
+.end-card{position:relative;overflow:hidden;background:linear-gradient(180deg,#15203a 0%,#0e1628 100%);border:1px solid var(--line);border-radius:22px;padding:24px 16px 22px;box-shadow:var(--shadow);text-align:center;margin-top:12px}
+.end-card::before{content:"";position:absolute;left:50%;top:-160px;width:520px;height:360px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow,rgba(88,166,255,.28)),transparent);pointer-events:none}
+.end-card > *{position:relative}
+.end-card.g-S{--glow:rgba(252,211,77,.30)}
+.end-card.g-A{--glow:rgba(79,209,197,.26)}
+.end-card.g-B{--glow:rgba(96,165,250,.24)}
+.end-card.g-F{--glow:rgba(248,113,113,.26)}
+.end-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.grade-letter{font-size:clamp(88px,27vw,124px);line-height:.95;font-weight:900;letter-spacing:-.05em;margin-top:6px}
+.g-S .grade-letter{background:linear-gradient(180deg,#fff7cc 5%,#fcd34d 48%,#d97706 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g-A .grade-letter{background:linear-gradient(180deg,#d7fff8 5%,#5eead4 50%,#0e97a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g-B .grade-letter{background:linear-gradient(180deg,#dbeafe 5%,#93c5fd 50%,#3b82f6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g-F .grade-letter{background:linear-gradient(180deg,#fee2e2 5%,#fca5a5 50%,#dc2626 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grade-name{font-size:clamp(22px,6vw,30px);font-weight:900;letter-spacing:-.02em;margin:2px 0 4px;color:#fff}
+.grade-tag{margin:0 0 14px;font-size:14px;color:#a9b9d6;font-weight:600}
+.score-line{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-bottom:2px}
+.score-line #scoreNum{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.1}
+.score-unit{font-size:16px;font-weight:800;color:var(--muted)}
+.best-line{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.best-line .new{display:inline-block;margin-left:6px;font-size:11px;font-weight:900;color:#3b2503;background:linear-gradient(180deg,#fde68a,#f59e0b);padding:2px 8px;border-radius:99px;vertical-align:1px}
+.stat-summary{display:grid;gap:8px;text-align:left;background:rgba(0,0,0,.18);border:1px solid var(--line-soft);border-radius:14px;padding:13px 13px;margin-bottom:12px}
+.ss-row{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:#b9c8e6}
+.ss-row .ss-label{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.ss-row .ss-label .ic{width:13px;height:13px}
+.ss-row .ss-val{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;color:var(--text)}
+.ss-row.q .ss-label .ic{color:var(--q)} .ss-row.q .bar-fill{background:linear-gradient(90deg,#22a7b8,#5eead4)}
+.ss-row.t .ss-label .ic{color:var(--t)} .ss-row.t .bar-fill{background:linear-gradient(90deg,#7c5cd6,#b9a2ff)}
+.ss-row.s .ss-label .ic{color:var(--s)} .ss-row.s .bar-fill{background:linear-gradient(90deg,#d9900c,#fcd34d)}
+.tally{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.tally b{color:#e9effb}
+.end-quote{text-align:left;margin:0}
+
+.share-card,.memo-card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 15px}
+@media(min-width:600px){.share-card,.memo-card{padding:22px 24px}}
+.result-text{margin:0 0 12px;padding:13px 13px;background:#0a1222;border:1px solid var(--line-soft);border-radius:12px;font-family:inherit;font-size:13px;line-height:1.75;color:#c9d6ee;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sec-count{font-size:12px;font-weight:800;color:#7dd3fc;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);border-radius:99px;padding:1px 9px}
+.memo-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.memo-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;background:rgba(0,0,0,.16);border:1px solid var(--line-soft);border-radius:13px;padding:11px 12px}
+.memo-no{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#04201d;background:linear-gradient(135deg,#5eead4,#38bdf8);font-variant-numeric:tabular-nums}
+.memo-k{font-size:12.5px;font-weight:800;color:#bfe5ff;margin-bottom:2px}
+.memo-p{margin:0;font-size:13px;line-height:1.68;color:#c3d0ea}
+.end-actions{display:grid;gap:9px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;background:#0f1a30;border:1px solid #35507f;color:#e9effb;font-size:13px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:99;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M23 9l-6 6"/><path d="M17 9l6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-tilde" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c2.5-3 5.5-3 8 0s5.5 3 8 0"/><path d="M4 16c2.5-3 5.5-3 8 0s5.5 3 8 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L20 10.5l-5.2 3.4L16 20l-4-3.3L8 20l1.2-6.1L4 10.5l6.1-1.9z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></symbol>
+  </defs>
+</svg>
+
+<!-- ══════════ START ══════════ -->
+<main id="screen-start" class="screen active">
+  <div class="wrap start-wrap">
+    <header class="brandbar">
+      <div class="brand">
+        <span class="logo">H</span>
+        <div>
+          <div class="brand-name">HANIL</div>
+          <div class="brand-sub">회계법인 감사본부</div>
+        </div>
+      </div>
+      <button type="button" class="icon-btn mute-btn" id="muteBtnStart" aria-label="소리 켜기/끄기" aria-pressed="false">
+        <svg class="ic ic-on"><use href="#i-vol-on"/></svg>
+        <svg class="ic ic-off"><use href="#i-vol-off"/></svg>
+      </button>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow"><svg class="ic" style="width:13px;height:13px"><use href="#i-case"/></svg>가상 감사법인 시뮬레이션</span>
+      <h1>첫 출근</h1>
+      <p class="hero-sub">1년차 어소시에이트의 첫 5일 · 사건 파일 10개</p>
+      <p class="hero-desc">월요일 아침 9시. 책상 위엔 읽지 않은 메일과 사건 파일 10개가 쌓여 있다. 제조업, 이커머스, 스타트업. 세 거래처의 결산을 일주일 안에 끝내야 한다. 선택 하나하나가 감사 품질과 파트너의 신뢰, 그리고 네 멘탈을 바꾼다.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn primary big" id="btnStart">출근하기<svg class="ic"><use href="#i-arrow"/></svg></button>
+        <div class="best-box" id="bestBox" hidden></div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2 class="sec-title">출근 전 알아둘 것</h2>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <span class="sc-ic q"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <div><h3>감사 품질</h3><p>정석대로 판단했는지. 핵심을 맞히면 오르고, 원칙을 놓치면 떨어진다.</p></div>
+        </div>
+        <div class="stat-card">
+          <span class="sc-ic t"><svg class="ic"><use href="#i-users"/></svg></span>
+          <div><h3>파트너 신뢰</h3><p>보고와 확인의 태도. 3연속 정답이면 보너스가 붙는다.</p></div>
+        </div>
+        <div class="stat-card">
+          <span class="sc-ic s"><svg class="ic"><use href="#i-bolt"/></svg></span>
+          <div><h3>멘탈 · 체력</h3><p>꼼꼼하게 일할수록 빠진다. 0이 되면 번아웃이 찾아온다.</p></div>
+        </div>
+      </div>
+      <ul class="how-list">
+        <li><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><span>선택하면 즉시 <b>결과 · 선배 피드백 · 감사기준 핵심 포인트</b>가 나온다.</span></li>
+        <li><span class="dot"><svg class="ic"><use href="#i-award"/></svg></span><span>최종 등급은 4종: <b>S 에이스 어소시에이트 / A 믿고 맡기는 1년차 / B 야근 요정 / F 품질관리팀 호출!</b></span></li>
+        <li><span class="dot"><svg class="ic"><use href="#i-book"/></svg></span><span>끝나면 <b>오늘의 감사 메모 10개</b>가 결과 카드와 함께 정리된다. 최고 점수는 이 기기에 저장된다.</span></li>
+      </ul>
+    </section>
+
+    <footer class="disclaim">모든 회사·인물·금액은 가상이며 실제 회계법인과 무관합니다. 회계기준 설명은 학습용 요약이며 공식 기준서 원문을 대신하지 않습니다.</footer>
+  </div>
+</main>
+
+<!-- ══════════ GAME ══════════ -->
+<main id="screen-game" class="screen">
+  <header class="hud" id="hud">
+    <div class="hud-inner">
+      <div class="hud-brand">
+        <span class="logo">H</span>
+        <div>
+          <div class="hud-brand-name">HANIL 감사본부</div>
+          <div class="hud-brand-sub">1년차 첫 출근</div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <span class="turn-count" id="turnCount">사건 1 / 10</span>
+        <button type="button" class="icon-btn mute-btn" id="muteBtnGame" aria-label="소리 켜기/끄기" aria-pressed="false">
+          <svg class="ic ic-on"><use href="#i-vol-on"/></svg>
+          <svg class="ic ic-off"><use href="#i-vol-off"/></svg>
+        </button>
+      </div>
+      <div class="days" id="days" aria-label="요일 진행"></div>
+      <div class="stats" id="stats">
+        <div class="stat q" id="statQ" data-stat="q">
+          <div class="stat-top"><svg class="ic"><use href="#i-shield"/></svg><span>감사 품질</span><span class="stat-num" id="qNum">55</span></div>
+          <div class="bar"><div class="bar-fill" id="qBar"></div></div>
+          <span class="stat-delta" id="qDelta"></span>
+        </div>
+        <div class="stat t" id="statT" data-stat="t">
+          <div class="stat-top"><svg class="ic"><use href="#i-users"/></svg><span>파트너 신뢰</span><span class="stat-num" id="tNum">50</span></div>
+          <div class="bar"><div class="bar-fill" id="tBar"></div></div>
+          <span class="stat-delta" id="tDelta"></span>
+        </div>
+        <div class="stat s" id="statS" data-stat="s">
+          <div class="stat-top"><svg class="ic"><use href="#i-bolt"/></svg><span>멘탈 체력</span><span class="stat-num" id="sNum">70</span></div>
+          <div class="bar"><div class="bar-fill" id="sBar"></div></div>
+          <span class="stat-delta" id="sDelta"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="game-wrap">
+    <article class="card" id="gameCard"></article>
+  </div>
+</main>
+
+<!-- ══════════ END ══════════ -->
+<main id="screen-end" class="screen">
+  <div class="wrap end-wrap">
+    <header class="brandbar">
+      <div class="brand">
+        <span class="logo">H</span>
+        <div>
+          <div class="brand-name">HANIL</div>
+          <div class="brand-sub">회계법인 감사본부</div>
+        </div>
+      </div>
+      <button type="button" class="icon-btn mute-btn" id="muteBtnEnd" aria-label="소리 켜기/끄기" aria-pressed="false">
+        <svg class="ic ic-on"><use href="#i-vol-on"/></svg>
+        <svg class="ic ic-off"><use href="#i-vol-off"/></svg>
+      </button>
+    </header>
+
+    <section class="end-card" id="endCard">
+      <div class="end-eyebrow">1주차 최종 보고 · 사건 10 / 10 완료</div>
+      <div class="grade-letter" id="gradeLetter">S</div>
+      <h1 class="grade-name" id="gradeName">에이스 어소시에이트</h1>
+      <p class="grade-tag" id="gradeTag"></p>
+      <div class="score-line"><span id="scoreNum">90</span><span class="score-unit">점</span></div>
+      <div class="best-line" id="bestLine"></div>
+      <div class="stat-summary" id="statSummary"></div>
+      <div class="tally" id="tally"></div>
+      <blockquote class="quote end-quote" id="endQuote"></blockquote>
+    </section>
+
+    <section class="share-card">
+      <h2 class="sec-title">결과 카드</h2>
+      <pre class="result-text" id="resultText"></pre>
+      <div class="btn-row">
+        <button type="button" class="btn ghost" id="btnCopy"><svg class="ic"><use href="#i-copy"/></svg>결과 복사</button>
+        <button type="button" class="btn ghost" id="btnShare"><svg class="ic"><use href="#i-share"/></svg>공유하기</button>
+      </div>
+    </section>
+
+    <section class="memo-card">
+      <h2 class="sec-title">오늘의 감사 메모 <span class="sec-count" id="memoCount">10</span></h2>
+      <p class="sec-sub">이번 주 사건에서 뽑은 감사기준 핵심 포인트만 모았어. 시험 전에 한 번 훑어보기 좋게.</p>
+      <ol class="memo-list" id="memoList"></ol>
+    </section>
+
+    <div class="end-actions">
+      <button type="button" class="btn primary big" id="btnRetry"><svg class="ic"><use href="#i-refresh"/></svg>다시 도전</button>
+      <button type="button" class="btn ghost wide" id="btnHome">첫 화면으로</button>
+    </div>
+    <footer class="disclaim">모든 회사·인물·금액은 가상이며 실제 회계법인과 무관합니다. 회계기준 설명은 학습용 요약이며 공식 기준서 원문을 대신하지 않습니다.</footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ════════════════════════════════════════════════════════════
+   GAME DATA
+   ════════════════════════════════════════════════════════════ */
+const GAME = {
+  days: ['월', '화', '수', '목', '금'],
+  start: { q: 55, t: 50, s: 70 },
+  weights: { q: 0.45, t: 0.40, s: 0.15 },
+
+  turns: [
+    {
+      caseNo: 'CASE 01', day: '월', time: '09:10', client: '한빛정밀', industry: '제조업',
+      topic: '기간귀속 · Cut-off',
+      title: '12월 31일, 3억 2천만 원의 행방',
+      speaker: { name: '시니어 한지우', role: 'senior', short: '시' },
+      scene: [
+        '첫 출근. 출입카드를 받자마자 시니어가 결산 파일 하나를 던져줬다. "한빛정밀 12월 마감이야. 나 오전에 외부 미팅 가야 하니까, 매출 기간귀속(cut-off)만 먼저 훑어줘."',
+        '매출원장을 넘기다 눈에 띈 한 줄. 12월 29일, 거래처 (주)대성물산 앞 320,000,000원. 그런데 계약서 특약에는 "도착지 인도 조건(DAP)"이라고 적혀 있고, 부두 입고 기록은 1월 2일이다.',
+        '12월 29일은 "선적"한 날이다. 과연 이 매출은 올해 것일까?'
+      ],
+      evidence: [
+        '계약 특약 · 인도조건 DAP(도착지 인도). 위험과 보상은 도착지에서 이전',
+        '선적일 12/29 (부산항) · 도착·입고 1/2',
+        '매출원장 · 12/29 (주)대성물산 320,000,000원 기말 매출 인식',
+        '연간 매출 480억 · 수행중요성 2.4억'
+      ],
+      question: '시니어가 돌아오기 전, 이 건을 어떻게 처리해야 할까?',
+      choices: [
+        { verdict: 'wrong', dq: -7, dt: -4, ds: -1,
+          text: '선적일이 12월 29일이니 이미 올해 매출이다. 원장 그대로 두고 넘어간다.',
+          quote: '선적만 보면 안 돼. 도착지 인도 조건(DAP)이면 위험과 보상이 고객에게 넘어가는 건 도착·인도 시점이야. 그럼 이 매출은 내년 거지.' },
+        { verdict: 'best', dq: 6, dt: 4, ds: -4,
+          text: '계약 조건(DAP)과 선하증권·입고 기록을 대조해, 3.2억을 기말 매출에서 차감하고 차기로 이연하는 조정분개를 제안한다.',
+          quote: '정확해. 근거 서류(계약서·B/L·입고일)를 조정분개표에 붙여서 매니저한테 올려. 이게 기간귀속 테스트의 기본이야.' },
+        { verdict: 'partial', dq: -3, dt: -1, ds: -2,
+          text: '1월 초 매출원장과 대조해서 1월에 상계 처리하는 방안을 회사에 제안한다.',
+          quote: '기말 전후 원장을 대조하는 방향은 맞아. 하지만 1월에 상계하면 12월 재무제표는 틀린 채로 나가. 12/31자 조정분개가 먼저야.' },
+        { verdict: 'wrong', dq: -6, dt: -4, ds: 0,
+          text: '3.2억은 커 보이지 않으니 메모만 남기고 넘어간다.',
+          quote: '중요성은 "커 보이는지"가 아니라 기준금액(수행중요성 2.4억)과 비교해서 판단하는 거야. 이 건 이미 넘었어.' }
+      ],
+      point: '인도조건이 도착지 인도(DAP)면 수익은 선적일이 아니라 도착·인도 시점에 인식한다. 결산 전후 며칠의 거래를 전수 대조하는 기간귀속(cut-off) 테스트로, 기록되어서는 안 될 기간의 매출(발생사실 위반)을 잡아낸다.',
+      std: '감사기준서 500 · K-IFRS 1115'
+    },
+    {
+      caseNo: 'CASE 02', day: '월', time: '16:40', client: '한빛정밀', industry: '제조업',
+      topic: '완전성 · 증빙 방향',
+      title: '방향이 틀린 대사',
+      speaker: { name: '시니어 한지우', role: 'senior', short: '시' },
+      scene: [
+        '오후 내내 매출 표본 50건을 뽑아 출고증빙과 대사했다. 원장 금액과 출고일, 수량이 한 건도 틀리지 않았다. 뿌듯하게 결과를 들고 시니어에게 갔다.',
+        '시니어가 표본 목록을 보더니 멈칫한다. "이거… 원장에서 뽑은 거야?" 시니어가 하라던 건 "매출이 빠짐없이 다 기록됐는지"였는데, 표본은 전부 매출원장에서 골라낸 것이었다.',
+        '원장에 있는 것은 다 맞다. 그런데 원장에 없는 매출은?'
+      ],
+      evidence: [
+        '수행 절차 · 매출원장 50건 → 출고증빙·배송장 대사 (불일치 0건)',
+        '시니어 요청 · "출고했는데 매출로 안 잡힌 건 없는지" 확인',
+        '창고 출고일보(12월) 4,120건 · 매출원장 기록 4,085건',
+        '차이 35건 · 미기록 사유 미확인'
+      ],
+      question: '시니어에게 어떻게 답하고, 무엇을 더 해야 할까?',
+      choices: [
+        { verdict: 'wrong', dq: -6, dt: -3, ds: -1,
+          text: '50건 모두 일치했으니 그대로 보고한다.',
+          quote: '일치한 건 "원장에 있는 게 실제로 있다"는 증거일 뿐이야. 네가 확인한 건 발생사실이고, 내가 물어본 건 완전성이야.' },
+        { verdict: 'best', dq: 6, dt: 4, ds: -4,
+          text: '검증 목적을 확인하고, 출고일보·배송장에서 표본을 다시 뽑아 매출원장으로 대사하는 역방향 테스트(완전성)를 추가한다.',
+          quote: '바로 그거야. 증빙에서 원장으로 가야 기록 안 된 매출 35건이 걸려. 방향을 바꿔서 35건 사유부터 받아 와.' },
+        { verdict: 'wrong', dq: -3, dt: -2, ds: -6,
+          text: '방향은 그대로 두고 표본을 100건으로 늘려 다시 대사한다.',
+          quote: '방향이 원장에서 증빙이면 1,000건을 봐도 누락은 하나도 안 걸려. 일을 두 배로 한 것뿐이야.' },
+        { verdict: 'wrong', dq: -5, dt: -2, ds: 1,
+          text: '부가세 신고서 총액과 매출 총액을 맞춰 보는 것으로 대신한다.',
+          quote: '총액 일치는 개별 거래의 누락을 못 잡아. 신고서에도 안 잡힌 매출이면 더 위험하지.' }
+      ],
+      point: '표본 방향이 검증 목적을 정한다. 원장→증빙은 발생사실(과대계상), 증빙→원장은 완전성(누락) 테스트다. 출고일보와 매출원장의 건수 차이처럼 원천 증빙에서 거꾸로 추적해야 누락이 보인다.',
+      std: '감사기준서 330 · 500'
+    },
+    {
+      caseNo: 'CASE 03', day: '화', time: '10:00', client: '한빛정밀', industry: '제조업',
+      topic: '재고실사 · 범위제한',
+      title: '들어갈 수 없는 B동',
+      speaker: { name: '매니저 윤서진', role: 'manager', short: '매' },
+      scene: [
+        '재고실사 참관 당일. 한빛정밀 제2공장 창고 앞에서 관리부장이 고개를 숙이며 말했다. "B동은 고객사 보안 규정 때문에 외부인 출입이 안 됩니다. 장부만 드릴게요."',
+        'A동은 문제없이 셀 수 있었다. 하지만 전체 재고의 25%, 장부가액 18억 원이 B동에 있다. 장부를 받아 적는 것만으로는 실물의 존재와 상태를 확인할 수 없다.',
+        '관리부장은 "다음 주에라도 다시 오시면 안 될까요"라고 덧붙인다. 감사 일정은 이번 주로 끝난다.'
+      ],
+      evidence: [
+        'A동 실사 참관 완료 · 재고 54억 (정상)',
+        'B동 출입 불가 · 장부가액 18억 (전체의 25%) · 보안 규정 사유',
+        '재고 총액 72억 · 수행중요성 2.4억',
+        '대체절차 후보 · 입출고 기록, 매입·매출 증빙, 사후 실사'
+      ],
+      question: '창고를 나서기 전, 어떻게 해야 할까?',
+      choices: [
+        { verdict: 'wrong', dq: -7, dt: -3, ds: -1,
+          text: 'B동은 장부 금액으로 대체하고 A동 참관 결과만 정리해 마무리한다.',
+          quote: '25%를 장부로 대체하면 그건 참관이 아니야. 범위제한이 생긴 거고, 중요하면 의견에 영향을 줘.' },
+        { verdict: 'best', dq: 6, dt: 5, ds: -4,
+          text: '범위제한 사실과 비중을 즉시 팀장에게 보고하고, 입출고 기록·사후 실사 같은 대체절차 가능성과 중요성을 검토해 감사계획·의견 영향을 파트너에게 올린다.',
+          quote: '잘했어. 범위제한은 혼자 판단하지 않고 바로 위로 올리는 거야. 대체절차로 증거를 얻으면 좋고, 못 얻으면 의견 변형을 검토해.' },
+        { verdict: 'wrong', dq: -8, dt: -6, ds: -4,
+          text: '보안을 피해서라도 몰래 B동에 들어가 재고를 센다.',
+          quote: '잠깐. 그건 무단 침입이야. 감사인이 규정을 어기면 증거의 신뢰성도, 법인의 평판도 한 번에 날아가.' },
+        { verdict: 'wrong', dq: -5, dt: -3, ds: -2,
+          text: '"출입이 안 되면 감사 진행이 어렵습니다"라고 따지고 자리를 뜬다.',
+          quote: '감정적으로 나가면 회사도 협조를 안 해. 사실관계와 대체절차를 문서로 남기고 팀에서 판단해야 해.' }
+      ],
+      point: '재고실사 참관은 재고의 존재와 상태에 대한 핵심 증거다. 외부인이 통제할 수 없는 사유로 참관이 막히면 그 자체가 범위제한이며, 대체절차로도 충분한 증거를 얻지 못하면 그 중요성과 광범위성에 따라 한정의견 또는 의견거절을 검토한다.',
+      std: '감사기준서 501 · 705'
+    },
+    {
+      caseNo: 'CASE 04', day: '화', time: '15:20', client: '한빛정밀', industry: '제조업',
+      topic: '특수관계자 · 공시',
+      title: '이자도 잘 받는 대여금',
+      speaker: { name: '매니저 윤서진', role: 'manager', short: '매' },
+      scene: [
+        '재무제표 주석 초안을 넘기다 "기타채권" 8억 원 한 줄이 눈에 걸렸다. 거래처는 (주)한빛에스엔지. 알고 보니 한빛정밀 대표이사가 지분 100%를 가진 회사다.',
+        '재무팀장에게 물으니 "그냥 회사끼리 대여한 거예요. 연 4.5% 이자도 매달 잘 받고 있으니까 특수관계자 거래는 아니죠"라고 답한다. 특수관계자 주석에는 이 거래가 전혀 없다.',
+        '대표이사가 지배하는 회사에 8억을 빌려줬는데, 이자를 잘 받고 있다는 사실이 공시를 면제해 줄까?'
+      ],
+      evidence: [
+        '기타채권 · (주)한빛에스엔지 800,000,000원 (연 4.5%)',
+        '지분 구조 · 대표이사가 한빛에스엔지 지분 100% 보유',
+        '특수관계자 주석 · 거래·잔액·이자 기재 없음',
+        '12/28 실행 · 담보 없음 · 만기 2027.12'
+      ],
+      question: '이 건을 어떻게 처리해야 할까?',
+      choices: [
+        { verdict: 'wrong', dq: -6, dt: -4, ds: 0,
+          text: '이자를 정상적으로 받고 있으니 일반 대여금으로 보고 넘어간다.',
+          quote: '이자를 받는지가 문제가 아니야. 대표이사가 지배하는 회사면 특수관계자일 수 있고, 거래·잔액·이자 공시는 따로 확인해야 해.' },
+        { verdict: 'best', dq: 6, dt: 4, ds: -4,
+          text: '지분·임원 관계를 확인해 특수관계자 해당 여부를 판단하고, 거래·잔액·이자 공시를 요구하며, 담보 없는 대여의 사기 위험 징후도 팀에 보고한다.',
+          quote: '좋아. 대표이사 개인 회사에 담보 없이 8억이 나갔다는 건 공시뿐 아니라 부정 위험 관점에서도 팀이 알아야 해.' },
+        { verdict: 'wrong', dq: -5, dt: -2, ds: -1,
+          text: '회사가 주석에 안 적었으니 감사인도 확인할 방법이 없다는 메모만 남긴다.',
+          quote: '특수관계자 식별과 공시 완전성은 감사인이 확인해야 할 사항이야. 확인 절차를 설계하는 게 우리 일이고.' },
+        { verdict: 'wrong', dq: -7, dt: -3, ds: 0,
+          text: '공시는 재무제표 감사 범위 밖이라 신경 쓰지 않는다.',
+          quote: '재무제표 주석도 감사 대상이야. 공시 누락은 그 자체로 왜곡표시가 될 수 있어.' }
+      ],
+      point: '특수관계자 거래의 식별과 공시 완전성은 감사인이 확인할 책임이 있다. 대표이사가 지배하는 회사에 대한 대여는 특수관계자 거래(잔액·이자 포함) 공시 대상인지 검토하고, 담보 없는 대여 같은 부정 위험 징후는 팀에 보고한다.',
+      std: '감사기준서 550 · 240 · K-IFRS 1024'
+    },
+    {
+      caseNo: 'CASE 05', day: '수', time: '09:40', client: '모아커머스', industry: '이커머스',
+      topic: '계속기업 불확실성',
+      title: '확약서 한 장',
+      speaker: { name: '파트너 강태윤', role: 'partner', short: '파' },
+      scene: [
+        '수요일, 거래처가 모아커머스로 바뀌었다. 국내 2위 패션 커머스 플랫폼이지만 상황이 좋지 않다. 2027년 3월 만기 차입금 120억 원, 기말 현금은 18억 원뿐이다.',
+        '경영진이 대주주 회사의 "지원 확약서"를 내밀었다. 다만 확약서에는 "외부 자금조달이 완료되는 조건"이라는 단서가 붙어 있고, 확정된 대출 약정은 없다.',
+        '재무제표 주석에는 "유동성 위험이 일부 존재할 수 있습니다"라는 한 줄이 전부다. 경영진은 "그래도 올해는 적정의견 받을 수 있죠?"라고 묻는다.'
+      ],
+      evidence: [
+        '2027.03 만기 차입금 120억 · 기말 현금 18억',
+        '대주주 지원 확약 · "외부 자금조달 완료 시" 조건부 · 확정 약정 없음',
+        '2026년 영업현금흐름 −35억 · 2년 연속 영업손실',
+        '주석 · "유동성 위험이 일부 존재할 수 있습니다" 1줄'
+      ],
+      question: '감사인으로서 가장 먼저 할 일은?',
+      choices: [
+        { verdict: 'wrong', dq: -6, dt: -4, ds: -1,
+          text: '적자 회사니까 바로 의견거절로 간다.',
+          quote: '계속기업 의심만으로 의견거절을 하진 않아. 경영진 평가와 개선계획, 거기에 대한 증거를 먼저 봐야 해.' },
+        { verdict: 'best', dq: 6, dt: 5, ds: -4,
+          text: '경영진의 계속기업 평가(최소 12개월)와 확약·개선계획의 실현가능성을 검토하고, 중대한 불확실성이 있으며 공시가 적절하면 적정의견에 "중대한 불확실성" 별도 단락을, 공시가 불충분하면 의견 변형을 검토한다.',
+          quote: '정리해 둔 대로야. 조건부 확약뿐이라면 불확실성은 중대해. 회사에 구체적인 공시를 요구하고, 별도 단락 문구를 나와 맞춰.' },
+        { verdict: 'wrong', dq: -4, dt: -2, ds: -1,
+          text: '주석에 한 줄이라도 있으니 그대로 적정의견으로 진행한다.',
+          quote: '한 줄로는 투자자가 무슨 일이 벌어질지 알 수 없어. 공시가 충분한지가 핵심이야.' },
+        { verdict: 'wrong', dq: -5, dt: -2, ds: -1,
+          text: '회사가 망할 것 같다고 파트너에게 말만 하고 회계처리는 그대로 둔다.',
+          quote: '말로만 넘기면 기록이 안 남아. 평가 절차, 공시 요구, 보고를 문서로 남겨야 해.' }
+      ],
+      point: '계속기업 관련 중대한 불확실성이 있고 공시가 충분하면 감사의견은 적정이지만, "계속기업 관련 중대한 불확실성"이라는 별도 단락으로 알려야 한다. 공시가 불충분하면 한정의견 또는 부적정의견을 검토한다(감사기준서 570).',
+      std: '감사기준서 570'
+    },
+    {
+      caseNo: 'CASE 06', day: '수', time: '16:10', client: '모아커머스', industry: '이커머스',
+      topic: '외부조회 · 대체절차',
+      title: '회신 없는 거래처',
+      speaker: { name: '시니어 한지우', role: 'senior', short: '시' },
+      scene: [
+        '모아커머스 매출채권 40억 원 중 거래처 5곳에 적극적 외부조회(긍정식 확인)를 보냈다. 4곳은 일치하게 회신했다. 문제는 1곳, 매출채권의 40%인 16억 원을 차지하는 (주)청우로지스다.',
+        '조회서를 두 번 보냈지만 회신이 없다. 거래처 담당자와는 연락이 되지만 "바빠서 회신서 작성할 시간이 없다"는 말만 돌아온다. 재무팀은 "회신 없으면 문제없는 거죠?"라고 당연하다는 표정이다.',
+        '16억은 수행중요성 2.4억의 6배가 넘는다.'
+      ],
+      evidence: [
+        '매출채권 40억 · 5개 거래처 적극적 외부조회',
+        '회신 4곳 일치 · (주)청우로지스 16억 회신 없음 (전체의 40%)',
+        '2차 조회 발송 완료 · 회신 대기',
+        '대체절차 후보 · 사후 입금 확인, 검수·납품 문서, 계약서·운송장'
+      ],
+      question: '외부조회 무응답, 어떻게 대응할까?',
+      choices: [
+        { verdict: 'wrong', dq: -7, dt: -3, ds: 0,
+          text: '회신이 없다는 건 이견이 없다는 뜻이니 장부 금액을 인정한다.',
+          quote: '적극적 조회는 회신 없음과 불일치를 구분하지 못해. 무응답은 증거가 아니라 절차의 공백이야.' },
+        { verdict: 'best', dq: 6, dt: 4, ds: -4,
+          text: '재조회 후 사후 입금·검수 문서·계약서 같은 대체절차를 수행하고, 그래도 충분한 증거를 얻지 못하면 범위제한과 의견 영향을 팀에 보고한다.',
+          quote: '맞아. 대체절차로 회수 가능성까지 확인해 보고, 결과가 부족하면 한정의견 검토 대상이야. 회신 주소는 회사가 준 게 아니라 우리가 직접 확인해야 해.' },
+        { verdict: 'partial', dq: -3, dt: -2, ds: -2,
+          text: '회사 담당자가 알려준 거래처 담당자 전화번호로 전화해 구두로 확인한다.',
+          quote: '구두 확인은 증거력이 약하고, 상대방 신원도 우리가 통제할 수 없어. 우선은 우리가 확인한 주소로 보낸 서면 회신과 서류 증빙이야.' },
+        { verdict: 'wrong', dq: -5, dt: -2, ds: -1,
+          text: '나머지 4곳이 일치했으니 그 비율로 16억도 문제없다고 추정한다.',
+          quote: '한 거래처가 금액의 40%야. 표본 결과로 그 큰 덩어리를 추정으로 덮을 수 없어.' }
+      ],
+      point: '적극적(긍정식) 외부조회의 무응답은 "문제없음"이 아니다. 재조회와 대체절차(사후 입금, 납품·검수 문서 등)를 수행하고, 충분한 감사증거를 얻지 못하면 범위제한으로서 의견 변형을 검토한다. 조회서 발송과 회신 주소는 감사인이 통제한다.',
+      std: '감사기준서 505'
+    },
+    {
+      caseNo: 'CASE 07', day: '목', time: '10:30', client: '클라우드틱', industry: '스타트업',
+      topic: '독립성 · 윤리',
+      title: '상품권 한 장과 주식 이야기',
+      speaker: { name: '파트너 강태윤', role: 'partner', short: '파' },
+      scene: [
+        '목요일, 클라우드틱이다. 창고형 구독 커머스를 하는 5년차 스타트업으로 올해 첫 외부감사를 받는다. 현장 인터뷰를 마치자 대표가 웃으며 봉투 하나를 내밀었다. "명절이라고 회사에서 준비했어요. 신입이 고생이 많은데 이 정도는 괜찮죠." 속에는 백화점 상품권 30만 원권이 들어 있다.',
+        '대표는 이어서 "우리 내년에 상장하면 시간외 단가로 주식 살 수 있게 해 줄게요"라고 덧붙인다. 그리고 점심시간, 어머니와 통화하다 알게 됐다. 어머니가 몇 년 전부터 클라우드틱 주식 200주(약 500만 원)를 갖고 계신다는 것이다.',
+        '선물, 주식 제안, 가족의 주식. 오늘 하루에 세 가지가 한꺼번에 들어왔다.'
+      ],
+      evidence: [
+        '제안 ① 백화점 상품권 30만 원권',
+        '제안 ② 상장 후 시간외 단가 주식 매수 기회',
+        '확인 ③ 어머니 명의 클라우드틱 주식 200주 (약 500만 원)',
+        '감사팀 구성 · 나는 클라우드틱 현장 담당 1년차'
+      ],
+      question: '가장 적절한 행동은?',
+      choices: [
+        { verdict: 'wrong', dq: -5, dt: -3, ds: 0,
+          text: '상품권 정도는 괜찮으니 받고, 주식 제안만 정중히 거절한다.',
+          quote: '감사인이 거래처에서 금품을 받으면 그 순간 독립성에 위협이 생겨. "이 정도는 괜찮다"를 네가 판단할 일이 아니야.' },
+        { verdict: 'best', dq: 7, dt: 4, ds: -4,
+          text: '선물과 주식 제안을 모두 정중히 거절하고, 어머니의 주식 보유 사실도 숨기지 않고 팀장과 파트너에게 바로 보고해 독립성 훼손 여부와 안전조치를 판단받는다.',
+          quote: '그래, 이게 정답이야. 가족의 보유 주식은 부양 여부에 따라 판단이 달라질 수 있어. 숨기면 나중에 회복할 수 없는 문제가 돼.' },
+        { verdict: 'wrong', dq: -7, dt: -4, ds: -1,
+          text: '어머니 주식을 조용히 팔게 하고 보고하지 않는다.',
+          quote: '사후에 팔았다고 독립성 문제가 없던 일이 되지 않아. 오히려 숨긴 게 더 큰 문제야.' },
+        { verdict: 'wrong', dq: -5, dt: -4, ds: 0,
+          text: '내가 이 거래처 담당만 아니면 되니 아무에게도 말하지 않는다.',
+          quote: '담당 교체는 파트너가 판단할 안전조치야. 네가 임의로 정하고 보고를 생략할 수는 없어.' }
+      ],
+      point: '감사인의 독립성은 타협 대상이 아니다. 사소하지 않은 선물·금전적 제안은 거절하고, 가족의 재무적 이해관계처럼 위협이 의심되는 사실은 숨기지 말고 파트너·윤리 담당에 보고해 훼손 여부와 안전조치를 판단받는다.',
+      std: '공인회계사 윤리기준 · 독립성'
+    },
+    {
+      caseNo: 'CASE 08', day: '목', time: '15:00', client: '클라우드틱', industry: '스타트업',
+      topic: '후속사건 1형 · 2형',
+      title: '보고서일 전, 두 통의 속보',
+      speaker: { name: '매니저 윤서진', role: 'manager', short: '매' },
+      scene: [
+        '감사보고서일(3월 12일)을 앞두고 회사에서 연락이 왔다. 두 가지 소식이다.',
+        '첫째, 1월 20일 거래처 (주)한강물류가 법정관리를 신청했다. 확인해 보니 한강물류는 작년 12월 말부터 이미 결제를 연체하고 있었고, 12월 31일 현재 매출채권 4.2억 원은 회수 곤란 상태였다. 회사는 이를 12월 결산에 반영하지 않았다.',
+        '둘째, 2월 5일 클라우드틱 물류센터에 화재가 나 재고 9억 원이 소실됐다. 화재는 12월 31일에는 존재하지 않았던 사건이며, 회사는 주석에 언급하지 않았다. 9억은 재고 총액의 18%다.'
+      ],
+      evidence: [
+        '사건 A · 1/20 (주)한강물류 법정관리 신청 · 12월 말부터 연체 · 채권 4.2억 미반영',
+        '사건 B · 2/5 물류센터 화재 · 재고 9억 소실(18%) · 주석 미기재',
+        '감사보고서일 3/12 · 후속사건 검토 기간 12/31 ~ 3/12',
+        '쟁점 · 보고기간 말에 존재한 상황의 추가 증거인가, 보고기간 후 새 사건인가'
+      ],
+      question: '두 사건을 어떻게 처리해야 할까?',
+      choices: [
+        { verdict: 'wrong', dq: -6, dt: -3, ds: 0,
+          text: '둘 다 내년 재무제표에 반영하면 되니 지금은 넘어간다.',
+          quote: '후속사건은 이번 재무제표에 영향을 줘. 넘기면 안 되지.' },
+        { verdict: 'best', dq: 7, dt: 4, ds: -4,
+          text: 'A는 12월 말에 이미 존재하던 회수 불능을 확인해 주는 사건이므로 대손·손상을 반영하도록 재무제표 수정을 요구하고, B는 보고기간 후 새로 생긴 사건이므로 중요하면 주석 공시를 확인한다.',
+          quote: '정확해. 1형은 재무제표를 고치는 사건, 2형은 알려주는 사건이야. B가 공시되지 않으면 의견에도 영향이 갈 수 있어.' },
+        { verdict: 'wrong', dq: -7, dt: -3, ds: -1,
+          text: 'A는 주석 공시만 하고, B는 재무제표에 손실을 반영한다.',
+          quote: '반대로야. 12월 31일에 이미 그 상태였다는 증거가 있는 건 수정 사건이야. 화재는 2월에 생겼으니 공시 사건이고.' },
+        { verdict: 'partial', dq: -3, dt: -2, ds: -2,
+          text: '둘 다 재무제표를 수정한다.',
+          quote: 'A는 맞게 봤는데, B는 보고기간이 끝난 뒤에 생긴 사건이야. 기말 재무상태와 무관하니 수정이 아니라 공시로 다뤄.' }
+      ],
+      point: '보고기간 말에 이미 존재하던 상황을 확인해 주는 후속사건(수정 사건)은 재무제표에 반영하고, 보고기간 후 새로 발생한 사건(비수정 사건)은 중요하면 주석으로 공시한다(감사기준서 560 · K-IFRS 1010).',
+      std: '감사기준서 560 · K-IFRS 1010'
+    },
+    {
+      caseNo: 'CASE 09', day: '금', time: '10:20', client: '클라우드틱', industry: '스타트업',
+      topic: '유의적 왜곡표시 · 의견',
+      title: '"투자 유치 때문에 못 바꿔요"',
+      speaker: { name: '파트너 강태윤', role: 'partner', short: '파' },
+      scene: [
+        '금요일 오전, 확정된 왜곡표시가 나왔다. 클라우드틱은 연간 12억 원짜리 구독 상품을 팔면서, 12월에 계약한 6억 원을 전액 올해 매출로 인식했다. 사용 기간은 내년 1월부터 12월까지다.',
+        '정리하면 올해 매출과 영업이익이 6억 원 과대계상이고, 이연수익 6억 원이 누락됐다. 연 매출 40억 원, 보고 영업이익 2억 원 기준으로 6억 원은 영업이익을 흑자에서 적자로 뒤집는 금액이다.',
+        '경영진은 "다음 주 투자 유치 심사가 있는데 적자로 바뀌면 안 됩니다"라며 수정을 거부했다. 이제 의견을 정해야 한다.'
+      ],
+      evidence: [
+        '조기 인식 매출 6억 · 이연수익 6억 누락',
+        '연 매출 40억 · 보고 영업이익 2억 → 정정 시 영업손실 4억',
+        '경영진 · 수정 거부 (투자 유치 사유)',
+        '지배기관 커뮤니케이션 · 아직 미실시'
+      ],
+      question: '파트너에게 보고할 의견 판단의 핵심은?',
+      choices: [
+        { verdict: 'wrong', dq: -5, dt: -3, ds: -1,
+          text: '경영진이 거부하면 바로 부적정의견으로 간다.',
+          quote: '거부한다고 무조건 부적정은 아니야. 왜곡표시의 중요성과 광범위성을 먼저 평가해야 해.' },
+        { verdict: 'best', dq: 7, dt: 5, ds: -4,
+          text: '중요성과 왜곡표시의 광범위성(pervasive)을 평가해, 광범위하지 않으면 한정의견, 재무제표 전반에 광범위하면 부적정의견으로 간다. 지배기관 커뮤니케이션과 품질관리 검토를 거쳐 파트너가 최종 결정한다.',
+          quote: '맞아. 특정 계정에 국한된 왜곡이라 광범위까지는 아니라고 볼 수 있어. 한정의견 쪽으로 정리해서 올려. 지배기관에도 서면으로 알려야 해.' },
+        { verdict: 'wrong', dq: -7, dt: -3, ds: 0,
+          text: '수정 거부를 그대로 두고 적정의견에 주석으로만 언급한다.',
+          quote: '중요한 왜곡표시를 적정의견에 주석으로 덮을 수는 없어. 그건 의견 변형 사유야.' },
+        { verdict: 'wrong', dq: -6, dt: -3, ds: 0,
+          text: '의견은 그대로 두고 내부통제 개선 서한만 보낸다.',
+          quote: '경영진 서한은 개선 제안이지, 재무제표 왜곡에 대한 감사인의 결론이 아니야.' }
+      ],
+      point: '수정되지 않은 중요한 왜곡표시는 의견 변형 사유다. 재무제표 전체에 광범위하지 않으면 "~를 제외하고는 적정하다"는 한정의견, 광범위하면 부적정의견이다. 감사인이 충분한 증거를 얻지 못한 범위제한이 중요하고 광범위하면 의견거절이다(감사기준서 705).',
+      std: '감사기준서 705 · 450 · 260'
+    },
+    {
+      caseNo: 'CASE 10', day: '금', time: '16:00', client: '3개 거래처 통합', industry: '최종 리뷰',
+      topic: '최종 리뷰 · 감사보고서',
+      title: '파트너의 마지막 질문',
+      speaker: { name: '파트너 강태윤', role: 'partner', short: '파' },
+      scene: [
+        '금요일 오후 4시, 파트너가 세 회사의 최종 리뷰 파일을 펼쳤다. "이번 주에 네가 현장에서 잡아 올린 것들, 최종 의견으로 정리해 봐."',
+        '한빛정밀은 매출 컷오프 조정과 특수관계자 대여금 공시를 회사가 수정 반영해 왔다. 모아커머스는 계속기업 관련 중대한 불확실성이 있지만, 조건부 확약의 내용과 불확실성을 포함한 주석 공시는 충분하게 보완됐다. 클라우드틱은 6억 원 매출 조기 인식에 대한 수정을 경영진이 끝내 거부했고, 왜곡표시는 중요하지만 재무제표 전체에 광범위하지는 않다.',
+        '파트너가 펜을 내려놓고 묻는다. "세 회사, 각각 무슨 의견을 내야 할까?"'
+      ],
+      evidence: [
+        '한빛정밀 · 컷오프·특수관계자 공시 수정 반영 완료 · 미수정 왜곡 없음',
+        '모아커머스 · 계속기업 중대한 불확실성 · 공시 충분',
+        '클라우드틱 · 매출 6억 과대(중요) · 수정 거부 · 광범위하지 않음',
+        '판단 틀 · 700 적정의견 / 705 의견 변형 / 570 계속기업'
+      ],
+      question: '파트너에게 보고할 의견 조합은?',
+      choices: [
+        { verdict: 'wrong', dq: -7, dt: -4, ds: -1,
+          text: '세 곳 모두 적정의견. 클라우드틱은 강조사항 단락으로 알려 준다.',
+          quote: '강조사항은 적정의견을 전제로 이미 공시된 중요한 사항을 강조하는 거야. 미수정 왜곡표시를 강조사항으로 덮을 수는 없어.' },
+        { verdict: 'best', dq: 7, dt: 5, ds: -4,
+          text: '한빛정밀은 적정의견, 모아커머스는 적정의견에 "계속기업 관련 중대한 불확실성" 별도 단락, 클라우드틱은 한정의견.',
+          quote: '그래. 이게 우리가 낼 보고서야. 한빛정밀 수정분개, 모아커머스 별도 단락, 클라우드틱 "~를 제외하고는 적정하다" 문구까지 초안 잡아 줘.' },
+        { verdict: 'wrong', dq: -6, dt: -3, ds: -1,
+          text: '한빛정밀과 모아커머스는 한정의견, 클라우드틱은 의견거절.',
+          quote: '한빛정밀은 수정이 끝났으니 한정 사유가 없고, 클라우드틱은 범위제한이 아니라 왜곡표시야. 의견거절은 범위제한이 중요하고 광범위할 때야.' },
+        { verdict: 'wrong', dq: -7, dt: -4, ds: 0,
+          text: '세 곳 모두 적정의견으로 내고, 문제점은 경영진 서한으로만 전달한다.',
+          quote: '경영진 서한은 참고 자료일 뿐, 감사의견을 대신하지 않아.' }
+      ],
+      point: '감사의견은 미수정 왜곡표시의 중요성과 광범위성, 그리고 공시의 충분성으로 정한다. 공시가 충분한 계속기업 불확실성은 적정의견 + 별도 단락, 중요하지만 광범위하지 않은 미수정 왜곡표시는 한정의견, 광범위하면 부적정의견, 중요하고 광범위한 범위제한은 의견거절이다.',
+      std: '감사기준서 700 · 705 · 570'
+    }
+  ],
+
+  endings: {
+    S: {
+      title: '에이스 어소시에이트',
+      tag: '첫 주 만에 파트너가 내 이름을 외웠다',
+      speaker: { name: '파트너 강태윤', role: 'partner', short: '파' },
+      quote: '이번 주에 네가 잡아낸 것들, 하나도 놓치고 싶지 않았어. 다음 분기엔 더 큰 현장을 맡겨도 되겠어.'
+    },
+    A: {
+      title: '믿고 맡기는 1년차',
+      tag: '물어보고 다시 확인하는 태도가 가장 큰 무기',
+      speaker: { name: '시니어 한지우', role: 'senior', short: '시' },
+      quote: '실수는 몇 번 있었지만, 확인하고 다시 맞춰 오는 태도가 좋았어. 한 시즌만 더 지나면 내가 네게 배울지도 몰라.'
+    },
+    B: {
+      title: '야근 요정',
+      tag: '열심히는 했는데, 방향이 가끔 어긋났다',
+      speaker: { name: '매니저 윤서진', role: 'manager', short: '매' },
+      quote: '열심히는 했어. 그런데 마감보다 맞는 게 먼저야. 월요일에 10분만 앉아서 같이 리뷰하자.'
+    },
+    F: {
+      title: '품질관리팀 호출!',
+      tag: '작업분 수습이 먼저다',
+      speaker: { name: '품질관리팀', role: 'partner', short: 'QC' },
+      quote: '잠깐, 작업분 수습이 먼저입니다. 이번 주 표본과 조정분개를 처음부터 다시 보죠.'
+    }
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   STATE + HELPERS
+   ════════════════════════════════════════════════════════════ */
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const LS_BEST = 'hanil_audit_sim_best_v1';
+const LS_MUTED = 'hanil_audit_sim_muted_v1';
+
+const state = {
+  screen: 'start',
+  turn: 0,
+  stats: { q: GAME.start.q, t: GAME.start.t, s: GAME.start.s },
+  best: 0, partial: 0, wrong: 0,
+  streak: 0, maxStreak: 0,
+  answered: false,
+  memos: [],
+  finalScore: 0, grade: 'S', newRecord: false,
+  lastResult: null
+};
+window.__state = state;
+window.GAME_DATA = GAME;
+
+/* ───── sound (Web Audio, no assets) ───── */
+let actx = null;
+let muted = false;
+try { muted = localStorage.getItem(LS_MUTED) === '1'; } catch (e) {}
+
+function ensureAudio() {
+  if (muted) return null;
+  try {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  } catch (e) { return null; }
+}
+function tone(freq, dur = 0.09, type = 'sine', gain = 0.05, when = 0, slideTo = null) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    const t0 = ctx.currentTime + when;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.04);
+  } catch (e) {}
+}
+const SFX = {
+  click() { tone(620, 0.05, 'triangle', 0.035); },
+  pick() { tone(430, 0.05, 'triangle', 0.05); },
+  best() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.15, 'sine', 0.06, i * 0.07)); },
+  partial() { tone(440, 0.11, 'triangle', 0.055); tone(554.37, 0.15, 'triangle', 0.05, 0.1); },
+  wrong() { tone(220, 0.16, 'sawtooth', 0.04, 0, 150); tone(165, 0.22, 'sawtooth', 0.035, 0.1, 110); },
+  next() { tone(700, 0.06, 'sine', 0.04); tone(880, 0.08, 'sine', 0.04, 0.05); },
+  start() { [392, 523.25, 659.25].forEach((f, i) => tone(f, 0.13, 'sine', 0.05, i * 0.08)); },
+  end(grade) {
+    if (grade === 'S') [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.24, 'sine', 0.06, i * 0.11));
+    else if (grade === 'A') [523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.22, 'sine', 0.055, i * 0.11));
+    else if (grade === 'B') [440, 523.25].forEach((f, i) => tone(f, 0.22, 'triangle', 0.05, i * 0.13));
+    else [392, 329.63, 261.63, 196].forEach((f, i) => tone(f, 0.26, 'triangle', 0.05, i * 0.14));
+  }
+};
+
+function applyMuteUI() {
+  document.body.classList.toggle('muted', muted);
+  $$('.mute-btn').forEach(b => b.setAttribute('aria-pressed', muted ? 'true' : 'false'));
+}
+function toggleMute() {
+  muted = !muted;
+  try { localStorage.setItem(LS_MUTED, muted ? '1' : '0'); } catch (e) {}
+  applyMuteUI();
+  if (!muted) SFX.click();
+  toast(muted ? '소리를 껐어' : '소리를 켰어');
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ───── localStorage best ───── */
+function loadBest() {
+  try {
+    const raw = localStorage.getItem(LS_BEST);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (obj && typeof obj.score === 'number') return obj;
+  } catch (e) {}
+  return null;
+}
+function todayStr() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+}
+function renderBestBox() {
+  const box = $('#bestBox');
+  const b = loadBest();
+  if (!b) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = '<svg class="ic" style="width:16px;height:16px"><use href="#i-award"/></svg><span>최고 기록 <strong>' + b.score + '점</strong> · <span class="bb-sub">' + b.grade + '급 ' + GAME.endings[b.grade].title + ' · ' + b.date + '</span></span>';
+}
+
+/* ───── screens ───── */
+function showScreen(name) {
+  state.screen = name;
+  $$('.screen').forEach(el => el.classList.toggle('active', el.id === 'screen-' + name));
+  window.scrollTo(0, 0);
+}
+
+/* ───── HUD ───── */
+function setStats(stats, animate) {
+  const map = { q: ['#qNum', '#qBar'], t: ['#tNum', '#tBar'], s: ['#sNum', '#sBar'] };
+  Object.keys(map).forEach(k => {
+    const num = $(map[k][0]); const bar = $(map[k][1]);
+    num.textContent = String(stats[k]);
+    bar.style.width = stats[k] + '%';
+    if (animate) {
+      num.classList.remove('pop');
+      void num.offsetWidth;
+      num.classList.add('pop');
+    }
+  });
+}
+function showStatDelta(k, delta) {
+  const el = $('#' + k + 'Delta');
+  if (!el) return;
+  if (delta === 0) { el.classList.remove('show'); return; }
+  el.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta);
+  el.classList.remove('pos', 'neg');
+  el.classList.add(delta > 0 ? 'pos' : 'neg');
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 3200);
+}
+function renderDays(turnIdx) {
+  const curDay = Math.floor(turnIdx / 2);
+  $('#days').innerHTML = GAME.days.map((d, k) =>
+    '<span class="day' + (k < curDay ? ' done' : '') + (k === curDay ? ' now' : '') + '">' + d + '</span>'
+  ).join('');
+}
+
+/* ───── game flow ───── */
+function startGame() {
+  state.turn = 0;
+  state.stats = { q: GAME.start.q, t: GAME.start.t, s: GAME.start.s };
+  state.best = 0; state.partial = 0; state.wrong = 0;
+  state.streak = 0; state.maxStreak = 0;
+  state.answered = false;
+  state.memos = [];
+  state.finalScore = 0; state.grade = 'S'; state.newRecord = false;
+  state.lastResult = null;
+  ['q', 't', 's'].forEach(k => { const el = $('#' + k + 'Delta'); if (el) el.classList.remove('show'); });
+  setStats(state.stats, false);
+  showScreen('game');
+  renderTurn(0);
+  SFX.start();
+}
+
+function renderTurn(i) {
+  const t = GAME.turns[i];
+  state.answered = false;
+  $('#turnCount').textContent = '사건 ' + (i + 1) + ' / ' + GAME.turns.length;
+  renderDays(i);
+  setStats(state.stats, false);
+
+  const card = $('#gameCard');
+  card.innerHTML =
+    '<div class="case-head">' +
+      '<span class="chip case">' + t.caseNo + '</span>' +
+      '<span class="chip time">' + t.day + ' ' + t.time + '</span>' +
+      '<span class="chip client">' + t.client + ' · ' + t.industry + '</span>' +
+      '<span class="chip topic">' + t.topic + '</span>' +
+    '</div>' +
+    '<h2 class="case-title" id="caseTitle">' + t.title + '</h2>' +
+    '<div class="scene">' + t.scene.map(p => '<p>' + p + '</p>').join('') + '</div>' +
+    '<div class="evidence">' +
+      '<div class="evidence-title"><svg class="ic"><use href="#i-file"/></svg>현장 자료</div>' +
+      '<ul>' + t.evidence.map(e => '<li>' + e + '</li>').join('') + '</ul>' +
+    '</div>' +
+    '<div class="qbox">' +
+      '<div class="q-label">QUESTION ' + (i + 1) + ' / ' + GAME.turns.length + '</div>' +
+      '<p class="q-text">' + t.question + '</p>' +
+    '</div>' +
+    '<div class="choices" id="choices" role="group" aria-label="선택지">' +
+      t.choices.map((c, idx) =>
+        '<button type="button" class="choice" data-idx="' + idx + '"><span class="key">' + (idx + 1) + '</span><span class="ctext">' + c.text + '</span></button>'
+      ).join('') +
+    '</div>' +
+    '<section class="feedback" id="feedback" hidden aria-live="polite">' +
+      '<div class="fb-top" id="fbTop"></div>' +
+      '<div class="picked-line" id="pickedLine"></div>' +
+      '<div id="fbNotes"></div>' +
+      '<blockquote class="quote" id="fbQuote"></blockquote>' +
+      '<div class="point" id="fbPoint"></div>' +
+      '<button type="button" class="btn primary wide" id="btnNext"></button>' +
+    '</section>';
+
+  $$('.choice', card).forEach(btn => btn.addEventListener('click', () => {
+    choose(parseInt(btn.getAttribute('data-idx'), 10));
+  }));
+
+  const title = $('#caseTitle');
+  if (title) title.setAttribute('tabindex', '-1');
+}
+
+function choose(idx) {
+  if (state.answered) return;
+  const ti = state.turn;
+  const t = GAME.turns[ti];
+  const c = t.choices[idx];
+  if (!c) return;
+  state.answered = true;
+
+  const before = { q: state.stats.q, t: state.stats.t, s: state.stats.s };
+  state.stats.q = clamp(state.stats.q + c.dq, 0, 100);
+  state.stats.t = clamp(state.stats.t + c.dt, 0, 100);
+  state.stats.s = clamp(state.stats.s + c.ds, 0, 100);
+
+  let bonus = 0;
+  if (c.verdict === 'best') {
+    state.best++;
+    state.streak++;
+    state.maxStreak = Math.max(state.maxStreak, state.streak);
+    if (state.streak % 3 === 0) {
+      bonus = 2;
+      state.stats.t = clamp(state.stats.t + bonus, 0, 100);
+    }
+  } else {
+    state.streak = 0;
+    if (c.verdict === 'partial') state.partial++; else state.wrong++;
+  }
+
+  let burned = false;
+  if (state.stats.s <= 0) {
+    state.stats.s = 25;
+    state.stats.q = clamp(state.stats.q - 5, 0, 100);
+    state.stats.t = clamp(state.stats.t - 3, 0, 100);
+    burned = true;
+  }
+
+  const after = { q: state.stats.q, t: state.stats.t, s: state.stats.s };
+  const dq = after.q - before.q, dt = after.t - before.t, ds = after.s - before.s;
+
+  state.memos.push({ no: ti + 1, topic: t.topic, title: t.title, point: t.point, std: t.std, verdict: c.verdict });
+
+  /* HUD */
+  setStats(state.stats, true);
+  showStatDelta('q', dq); showStatDelta('t', dt); showStatDelta('s', ds);
+
+  /* card */
+  const choicesEl = $('#choices');
+  choicesEl.classList.add('done');
+  $$('.choice', choicesEl).forEach((b, k) => {
+    b.disabled = true;
+    if (k === idx) b.classList.add('picked');
+  });
+
+  const verdictLabel = c.verdict === 'best' ? ['best', '정답', 'i-check'] : c.verdict === 'partial' ? ['partial', '아쉬움', 'i-tilde'] : ['wrong', '오답', 'i-x'];
+  const chips = [];
+  const addChip = (label, d) => {
+    if (d === 0) return;
+    chips.push('<span class="dchip ' + (d > 0 ? 'up' : 'down') + '">' + label + ' ' + (d > 0 ? '+' : '−') + Math.abs(d) + '</span>');
+  };
+  addChip('감사 품질', dq); addChip('파트너 신뢰', dt); addChip('멘탈', ds);
+  if (!chips.length) chips.push('<span class="dchip zero">변화 없음</span>');
+
+  $('#fbTop').innerHTML =
+    '<span class="verdict ' + verdictLabel[0] + '"><svg class="ic"><use href="#' + verdictLabel[2] + '"/></svg>' + verdictLabel[1] + '</span>' +
+    '<div class="deltas">' + chips.join('') + '</div>';
+
+  $('#pickedLine').innerHTML = '<b>내가 고른 답</b> · ' + c.text;
+
+  const notes = [];
+  if (bonus) notes.push('<div class="note-banner bonus"><svg class="ic"><use href="#i-spark"/></svg>' + state.streak + '연속 정답 보너스 · 파트너 신뢰 +' + bonus + '</div>');
+  if (burned) notes.push('<div class="note-banner burnout"><svg class="ic"><use href="#i-bolt"/></svg>번아웃! 멘탈이 바닥나 작업을 다시 엎었다 · 품질 −5, 신뢰 −3, 멘탈 25로 회복</div>');
+  $('#fbNotes').innerHTML = notes.join('');
+
+  $('#fbQuote').innerHTML =
+    '<div class="avatar ' + t.speaker.role + '">' + t.speaker.short + '</div>' +
+    '<div><div class="speaker">' + t.speaker.name + '<small>' + (t.speaker.role === 'partner' ? '파트너' : t.speaker.role === 'manager' ? '매니저' : '시니어') + '</small></div><p class="quote-text">' + c.quote + '</p></div>';
+
+  $('#fbPoint').innerHTML =
+    '<div class="point-head"><svg class="ic"><use href="#i-book"/></svg>오늘의 감사 메모 ' + (ti + 1) + ' <span class="std-tag">' + t.std + '</span></div>' +
+    '<p>' + t.point + '</p>';
+
+  const isLast = ti === GAME.turns.length - 1;
+  const btnNext = $('#btnNext');
+  btnNext.innerHTML = (isLast ? '최종 보고서 확인' : '다음 사건으로') + '<svg class="ic"><use href="#i-arrow"/></svg>';
+  btnNext.addEventListener('click', nextTurn);
+
+  const fb = $('#feedback');
+  fb.hidden = false;
+
+  if (c.verdict === 'best') SFX.best();
+  else if (c.verdict === 'partial') SFX.partial();
+  else SFX.wrong();
+
+  requestAnimationFrame(() => {
+    const hud = $('#hud');
+    const y = fb.getBoundingClientRect().top + window.scrollY - hud.offsetHeight - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    btnNext.focus({ preventScroll: true });
+  });
+}
+
+function nextTurn() {
+  SFX.next();
+  if (state.turn >= GAME.turns.length - 1) { finish(); return; }
+  state.turn++;
+  renderTurn(state.turn);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function gradeOf(finalScore, q, bestCount) {
+  if (q < 30 || finalScore < 50) return 'F';
+  if (finalScore < 70) return 'B';
+  if (finalScore < 86 || bestCount < 9) return 'A';
+  return 'S';
+}
+
+function resultText() {
+  const g = GAME.endings[state.grade];
+  return [
+    'HANIL 감사본부 · 첫 출근 리포트',
+    '등급 ' + state.grade + ' · ' + g.title + ' (' + state.finalScore + '점)',
+    '정답 ' + state.best + '/' + GAME.turns.length + ' · 감사 품질 ' + state.stats.q + ' · 파트너 신뢰 ' + state.stats.t + ' · 멘탈 ' + state.stats.s,
+    '한 줄 평: ' + g.tag,
+    '오늘의 감사 메모 ' + GAME.turns.length + '개 수집'
+  ].join('\n');
+}
+
+function finish() {
+  const w = GAME.weights;
+  const finalScore = Math.round(w.q * state.stats.q + w.t * state.stats.t + w.s * state.stats.s);
+  const grade = gradeOf(finalScore, state.stats.q, state.best);
+  state.finalScore = finalScore;
+  state.grade = grade;
+
+  const prev = loadBest();
+  state.newRecord = !prev || finalScore > prev.score;
+  if (state.newRecord) {
+    try { localStorage.setItem(LS_BEST, JSON.stringify({ score: finalScore, grade: grade, best: state.best, date: todayStr() })); } catch (e) {}
+  }
+  const best = loadBest() || { score: finalScore, grade: grade };
+
+  const g = GAME.endings[grade];
+  const card = $('#endCard');
+  card.className = 'end-card g-' + grade;
+  $('#gradeLetter').textContent = grade;
+  $('#gradeName').textContent = g.title;
+  $('#gradeTag').textContent = g.tag;
+  $('#scoreNum').textContent = String(finalScore);
+
+  $('#bestLine').innerHTML = '최고 기록 ' + best.score + '점 · ' + best.grade + '급' + (state.newRecord ? '<span class="new">신기록</span>' : '');
+
+  const rows = [
+    ['q', '감사 품질', 'i-shield', state.stats.q],
+    ['t', '파트너 신뢰', 'i-users', state.stats.t],
+    ['s', '멘탈 체력', 'i-bolt', state.stats.s]
+  ];
+  $('#statSummary').innerHTML = rows.map(r =>
+    '<div class="ss-row ' + r[0] + '"><span class="ss-label"><svg class="ic"><use href="#' + r[2] + '"/></svg>' + r[1] + '</span>' +
+    '<div class="bar"><div class="bar-fill" style="width:' + r[3] + '%"></div></div>' +
+    '<span class="ss-val">' + r[3] + '</span></div>'
+  ).join('');
+
+  $('#tally').innerHTML = '정답 <b>' + state.best + '</b> · 아쉬움 <b>' + state.partial + '</b> · 오답 <b>' + state.wrong + '</b> · 최고 연속 정답 <b>' + state.maxStreak + '</b>';
+
+  $('#endQuote').innerHTML =
+    '<div class="avatar ' + g.speaker.role + '">' + g.speaker.short + '</div>' +
+    '<div><div class="speaker">' + g.speaker.name + '</div><p class="quote-text">' + g.quote + '</p></div>';
+
+  $('#resultText').textContent = resultText();
+
+  const memos = state.memos;
+  $('#memoCount').textContent = String(memos.length);
+  $('#memoList').innerHTML = memos.map(m =>
+    '<li class="memo-item"><span class="memo-no">' + String(m.no).padStart(2, '0') + '</span>' +
+    '<div><div class="memo-k">' + m.topic + ' · ' + m.title + '</div><p class="memo-p">' + m.point + '</p></div></li>'
+  ).join('');
+
+  state.lastResult = { finalScore: finalScore, grade: grade, stats: { q: state.stats.q, t: state.stats.t, s: state.stats.s }, best: state.best, partial: state.partial, wrong: state.wrong, newRecord: state.newRecord };
+  window.__lastResult = state.lastResult;
+
+  showScreen('end');
+  SFX.end(grade);
+}
+
+/* ───── copy / share ───── */
+async function copyText(text) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e) {}
+  }
+  return ok;
+}
+async function onCopy() {
+  SFX.click();
+  const ok = await copyText(resultText());
+  toast(ok ? '결과 카드를 복사했어' : '복사가 안 되면 결과 카드를 길게 눌러 선택해');
+}
+async function onShare() {
+  SFX.click();
+  const text = resultText();
+  if (typeof navigator.share === 'function') {
+    try { await navigator.share({ title: 'HANIL 감사본부 첫 출근', text: text }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const ok = await copyText(text);
+  toast(ok ? '공유 기능이 없는 기기라 결과 카드를 복사했어' : '공유도 복사도 안 되면 결과 카드를 길게 눌러 선택해');
+}
+
+/* ───── events ───── */
+$('#btnStart').addEventListener('click', () => { SFX.click(); startGame(); });
+$('#btnCopy').addEventListener('click', onCopy);
+$('#btnShare').addEventListener('click', onShare);
+$('#btnRetry').addEventListener('click', () => { SFX.click(); startGame(); });
+$('#btnHome').addEventListener('click', () => { SFX.click(); renderBestBox(); showScreen('start'); });
+$$('.mute-btn').forEach(b => b.addEventListener('click', toggleMute));
+
+document.addEventListener('keydown', (e) => {
+  if (state.screen !== 'game' || state.answered) return;
+  if (e.key >= '1' && e.key <= '4') {
+    const btns = $$('.choice');
+    const idx = parseInt(e.key, 10) - 1;
+    if (btns[idx]) { e.preventDefault(); btns[idx].click(); }
+  }
+});
+
+/* ───── init ───── */
+applyMuteUI();
+renderBestBox();
+setStats(state.stats, false);
+</script>
+</body>
+</html>

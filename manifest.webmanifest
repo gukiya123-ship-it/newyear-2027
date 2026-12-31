@@ -1,7 +1,7 @@
 {
-  "name": "2027 민꿍 커맨드 센터",
-  "short_name": "커맨드 센터",
-  "description": "2027 새해 선물 — 합격 카운트다운, 자동화 군단, 오늘의 1분 카드와 Day 1 루틴.",
+  "name": "2027 통합 런처",
+  "short_name": "통합 런처",
+  "description": "CPA·FDA·감사·면접·게임까지, 2027년 매일 쓰는 10개 앱을 한 화면에서 바로 여는 런처.",
   "lang": "ko",
   "dir": "ltr",
   "id": "./",
@@ -9,9 +9,9 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#fff8fc",
-  "theme_color": "#fff8fc",
-  "categories": ["productivity", "education", "lifestyle"],
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "categories": ["productivity", "education"],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -34,17 +34,25 @@
   ],
   "shortcuts": [
     {
-      "name": "오늘의 1분 카드",
-      "short_name": "1분 카드",
-      "description": "관련원가·의사결정 플래시카드 열기",
-      "url": "./#cards",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
+      "name": "FDA 2급 트레이너",
+      "short_name": "FDA",
+      "description": "57장 · 114문제 · 계산기 6종",
+      "url": "./fda/",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "재무관리 마스터",
+      "short_name": "재무관리",
+      "description": "63장 · 계산기 3종 · 70제",
+      "url": "./fm/",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "신입 회계사 첫 출근 게임",
+      "short_name": "첫 출근",
+      "description": "10턴 실무 시뮬레이션",
+      "url": "./audit-sim/",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

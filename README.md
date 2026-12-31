@@ -1,31 +1,46 @@
-# 2027 민꿍 커맨드 센터
+# 2027 통합 런처 (All-in-One Hub)
 
-2027년 새해 선물로 만든 모바일 퍼스트 PWA. 합격 카운트다운, 오늘의 루틴, 자동화 군단 쇼케이스, 1분 플래시카드, 새해 다짐 체크를 한 화면에 담았어.
+2027년 매일 쓰는 10개 앱을 한 화면에서 바로 여는 모바일 퍼스트 PWA 런처.
 
 ## 라이브
 
 - https://gukiya123-ship-it.github.io/newyear-2027/
 
+## 앱 카드
+
+| # | 앱 | 설명 | 링크 |
+|---|----|------|------|
+| 01 | 🏆 CPA 풀이 v1.4.0 | 오답 부검 노트 | https://gukiya123-ship-it.github.io/cpa-study/ |
+| 02 | ⚡ 감사 실행기 | GPT-6.3 Astra 높음 제작 | `./audit-runner/` |
+| 03 | 📒 중급회계 마스터 | 49장 · CB/감가 계산기 | `./ifrs/` |
+| 04 | 📊 재무관리 마스터 | 63장 · 채권/옵션/MM 계산기 · 70제 | `./fm/` |
+| 05 | 📘 회계감사·원가 마스터 | 102장 · OX 102 | https://gukiya123-ship-it.github.io/cpa-audit-cost-master/ |
+| 06 | 🎧 회계감사 2인 팟캐스트 | 5편 · 잠금화면 재생 | https://gukiya123-ship-it.github.io/cpa-audit-podcast/ |
+| 07 | 📈 FDA 2급 트레이너 | 57장 · 114문제 · 계산기 6종 (`1/14 접수 · 1/23 시험!`) | `./fda/` |
+| 08 | 🎤 OPIc IH · Big 4 면접 | 36+30문항 · 타이머/녹음 | `./career/` |
+| 09 | 🎮 신입 회계사 첫 출근 게임 | 10턴 실무 시뮬레이션 | `./audit-sim/` |
+| 10 | 🔥 AI 4대장 토론 아레나 | 17발언 · 23팩폭 | `./arena/` |
+
 ## 기능
 
-- **D-Day**: CPA 2차(`2027-06-26`)와 원서접수(`2027-05-06`)까지 남은 날을 한국 시간(KST) 기준으로 자동 계산
-- **오늘 Day 1 루틴**: 원가·관리 150분 진행률(+15/+30분)과 23:30 취침 진행률·체크
-- **자동화 군단**: `올`(A11yMCP · 4.22×), `드`(DroidPod · 4.60×), `톡`(TalkBridge · 2.06 MB), `crosswalk`(AI 허브) 카드와 라이브 앱 바로가기
-- **1분 플래시카드**: 기회비용 · 회피가능 고정원가 · 제약자원 공헌이익 3장 뒤집기
-- **오늘의 한마디 & 약속 3개**: 체크 상태를 `localStorage`에 오늘 하루 동안 저장
-- **PWA**: 상대경로 `manifest.webmanifest` + 아이콘 + `sw.js` 오프라인 캐시, 홈 화면 추가 지원
-- **폭죽**: Canvas 컨페티(첫 방문 시 잔잔하게 1회, 버튼을 누르면 풀 폭죽)
+- **D-day 배지**: `CPA 2차 (2027-06-26)` · `FDA 13회 접수 (2027-01-14)` · `FDA 13회 시험 (2027-01-23)`을 KST 기준으로 실시간 계산(하드코딩 없음)
+- **다크 기본 / 라이트 토글**: 선택은 `localStorage`에 저장, 첫 페인트 전에 적용
+- **PWA**: `manifest.webmanifest` + 아이콘 + `sw.js` 오프라인 캐시, 홈 화면 바로가기 3개
+- **서비스 워커 안전 규칙**:
+  - `activate`에서 자기 접두사(`minkkung-2027-`) 캐시만 정리 — `fm-` · `ifrs-` · `fda-` · `opic-trainer-` 캐시는 보존
+  - `/audit-runner/` · `/arena/` · `/fm/` · `/ifrs/` · `/career/` · `/fda/` · `/audit-sim/` 요청은 가로채지 않고 통과
 
 ## 구조
 
 ```
-index.html             앱 화면
-styles.css             파스텔 테마 · 모바일 레이아웃
-app.js                 D-Day · 루틴 · 카드 · 체크 · 컨페티 · PWA 등록
-manifest.webmanifest   PWA 매니페스트 (id/scope/start_url 상대경로)
-sw.js                  서비스 워커 (앱 셸 캐시 · 오프라인 폴백)
+index.html             런처 화면 (D-day 3개 · 앱 카드 10개)
+styles.css             다크 기본 · 라이트 테마 · 모바일/태블릿/데스크톱 레이아웃
+app.js                 D-day 실시간 계산 · 테마 토글 · SW 등록
+manifest.webmanifest   PWA 매니페스트 (상대경로 id/scope/start_url)
+sw.js                  서비스 워커 (minkkung-2027- 캐시만 관리, 하위 앱 경로 패스스루)
 icons/                 앱 아이콘 (192/512/maskable/apple-touch/favicon)
 scripts/make_icons.py  아이콘 생성 스크립트
+audit-runner/ arena/ fm/ ifrs/ career/ fda/ audit-sim/   하위 앱 (각자 디렉터리)
 ```
 
 ## 로컬 실행
