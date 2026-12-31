@@ -90,7 +90,7 @@ content/               카드·문제 은행·공식 원본 (cards_u1~u7, quiz_b
 scripts/build_data.py  데이터 빌드 + 품질 검증
 scripts/verify_quiz.py 코드 퀴즈 정답 파이썬 실행 검증
 scripts/make_icons.py  아이콘 생성
-tests/test_local.py    로컬 Playwright 검증 105항목
+tests/test_local.py    로컬 Playwright 검증 106항목
 tests/test_live.py     라이브 Playwright 검증
 ref/official_facts.md  공식 확인 사실 정리(출처 URL 포함)
 ```
@@ -99,7 +99,7 @@ ref/official_facts.md  공식 확인 사실 정리(출처 URL 포함)
 
 - `python3 scripts/build_data.py` → 카드 57 · 문제 114(OX 83·코드 31) · 공식 32, 문제 0
 - `python3 scripts/verify_quiz.py` → 코드 31문항 중 실행 22문항 전부 PASS(9문항은 빈칸·유형 문항으로 별도 수동 검증)
-- `LD_LIBRARY_PATH=/workspace/.tools/pwlibs/lib python3 tests/test_local.py` → **105 checks, 0 failed**
+- `LD_LIBRARY_PATH=/workspace/.tools/pwlibs/lib python3 tests/test_local.py` → **106 checks, 0 failed**
   (390/768/1280 5개 탭 + 계산기 + 코드 카드 모달 가로 넘침 0 · 콘솔 오류 0 · 블라인드·채점·영속 · 퀴즈 오답 자동 반복·틀린 문제만 다시 풀기 · 계산기 6종 · 테마 · JSON 백업/복원 · 서비스워커 `fda-v1.0.0` · 오프라인 리로드 · 스크린샷)
 - `LD_LIBRARY_PATH=/workspace/.tools/pwlibs/lib python3 tests/test_live.py` → 라이브 URL에서 같은 핵심 항목 + 오프라인 리로드
 
