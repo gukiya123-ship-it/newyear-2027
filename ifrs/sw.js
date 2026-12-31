@@ -1,5 +1,6 @@
-/* 중급회계 마스터 — service worker (v1.0.0) */
-const CACHE_NAME = 'ifrs-v1.0.0';
+/* 중급회계 마스터 — service worker (v1.0.1) */
+const CACHE_NAME = 'ifrs-v1.0.1';
+const CACHE_PREFIX = 'ifrs-';
 const APP_SHELL = [
   './',
   './index.html',
@@ -28,7 +29,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.indexOf(CACHE_PREFIX) === 0 && key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
