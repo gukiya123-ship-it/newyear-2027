@@ -1,0 +1,36 @@
+{
+  "name": "OPIc IH · Big 4 면접 트레이너",
+  "short_name": "면접 트레이너",
+  "description": "OPIc IH 스피킹 36문항과 Big 4 회계법인·외국계 면접 30문항을 45초 타이머·녹음·블라인드 모드로 반복 훈련하는 오프라인 면접 트레이너.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#110e1f",
+  "theme_color": "#110e1f",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "OPIc 스피킹 뱅크",
+      "short_name": "OPIc",
+      "description": "OPIc IH 문항과 45초 연습 열기",
+      "url": "./#opic",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Big 4 면접 뱅크",
+      "short_name": "면접",
+      "description": "면접 문항과 STAR 뼈대 열기",
+      "url": "./#interview",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
