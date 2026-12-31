@@ -73,8 +73,7 @@ window.MASTER_DATA = {
   "kinds": [
    "계산",
    "분개",
-   "말문제",
-   "함정"
+   "말문제"
   ]
  },
  "cards": [
