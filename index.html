@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>2027 통합 런처 — 매일 쓰는 10개 앱</title>
-  <meta name="description" content="CPA·FDA·감사·면접·게임까지, 2027년 매일 쓰는 10개 앱을 한 화면에서 바로 여는 런처.">
+  <title>2027 통합 런처 — 내 앱 모음집</title>
+  <meta name="description" content="CPA·자격·AI 자동화·생활 도구·게임까지, 지금까지 만든 모든 앱을 한 화면에서 찾고 바로 여는 런처.">
   <meta name="theme-color" content="#070b16" id="themeColorMeta">
   <meta name="color-scheme" content="dark light">
   <meta name="application-name" content="2027 통합 런처">
@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="통합 런처">
   <meta property="og:title" content="2027 통합 런처">
-  <meta property="og:description" content="매일 쓰는 10개 앱을 한 화면에서 바로 열기.">
+  <meta property="og:description" content="지금까지 만든 모든 앱을 한 화면에서 찾고 바로 열기.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://gukiya123-ship-it.github.io/newyear-2027/">
@@ -71,192 +71,41 @@
 
     <section class="apps" aria-labelledby="appsTitle">
       <div class="apps-head">
-        <h1 id="appsTitle">매일 쓰는 10개 앱</h1>
-        <p class="apps-sub">카드를 누르면 바로 열려.</p>
+        <h1 id="appsTitle">내 앱 모음집</h1>
+        <p class="apps-sub" id="appsCount" aria-live="polite">불러오는 중…</p>
       </div>
 
-      <ol class="app-grid">
-        <li class="app-item" style="--tint:#f6c453">
-          <a class="app-card" href="https://gukiya123-ship-it.github.io/cpa-study/">
-            <span class="app-icon" aria-hidden="true">🏆</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">01</span>
-                <strong class="app-title">CPA 풀이</strong>
-                <span class="app-ver">v1.4.0</span>
-              </span>
-              <span class="app-desc">오답 부검 노트</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">CPA 2차</span><span class="tag">오답노트</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔎</span>
+          <input
+            class="search-input"
+            id="appSearch"
+            type="search"
+            placeholder="앱 이름·설명·태그 검색"
+            aria-label="앱 검색"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+          <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="카테고리 필터"></div>
+      </div>
 
-        <li class="app-item" style="--tint:#ffb454">
-          <a class="app-card" href="./audit-runner/">
-            <span class="app-icon" aria-hidden="true">⚡</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">02</span>
-                <strong class="app-title">감사 실행기</strong>
-              </span>
-              <span class="app-desc">GPT-6.3 Astra 높음 제작</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">매출 감사 실습</span><span class="tag">Astra 제작</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#6fd39a">
-          <a class="app-card" href="./ifrs/">
-            <span class="app-icon" aria-hidden="true">📒</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">03</span>
-                <strong class="app-title">중급회계 마스터</strong>
-              </span>
-              <span class="app-desc">49장 · CB/감가 계산기</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">49장</span><span class="tag">CB 계산기</span><span class="tag">감가 계산기</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#6ea8ff">
-          <a class="app-card" href="./fm/">
-            <span class="app-icon" aria-hidden="true">📊</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">04</span>
-                <strong class="app-title">재무관리 마스터</strong>
-              </span>
-              <span class="app-desc">63장 · 채권/옵션/MM 계산기 · 70제</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">63장</span><span class="tag">계산기 3종</span><span class="tag">70제</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#5ed0c8">
-          <a class="app-card" href="https://gukiya123-ship-it.github.io/cpa-audit-cost-master/">
-            <span class="app-icon" aria-hidden="true">📘</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">05</span>
-                <strong class="app-title">회계감사·원가 마스터</strong>
-              </span>
-              <span class="app-desc">102장 · OX 102</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">102장</span><span class="tag">OX 102</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#f58ab8">
-          <a class="app-card" href="https://gukiya123-ship-it.github.io/cpa-audit-podcast/">
-            <span class="app-icon" aria-hidden="true">🎧</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">06</span>
-                <strong class="app-title">회계감사 2인 팟캐스트</strong>
-              </span>
-              <span class="app-desc">5편 · 잠금화면 재생</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">5편</span><span class="tag">잠금화면 재생</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#b18cff">
-          <a class="app-card" href="./fda/">
-            <span class="app-icon" aria-hidden="true">📈</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">07</span>
-                <strong class="app-title">FDA 2급 트레이너</strong>
-                <span class="app-alert">1/14 접수 · 1/23 시험!</span>
-              </span>
-              <span class="app-desc">57장 · 114문제 · 계산기 6종</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">57장</span><span class="tag">114문제</span><span class="tag">계산기 6종</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#ff8f8f">
-          <a class="app-card" href="./career/">
-            <span class="app-icon" aria-hidden="true">🎤</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">08</span>
-                <strong class="app-title">OPIc IH · Big 4 면접</strong>
-              </span>
-              <span class="app-desc">36+30문항 · 타이머/녹음</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">OPIc 36</span><span class="tag">면접 30</span><span class="tag">녹음</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#a3d95b">
-          <a class="app-card" href="./audit-sim/">
-            <span class="app-icon" aria-hidden="true">🎮</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">09</span>
-                <strong class="app-title">신입 회계사 첫 출근 게임</strong>
-                <span class="app-new">NEW</span>
-              </span>
-              <span class="app-desc">10턴 실무 시뮬레이션</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">10턴</span><span class="tag">실무 시뮬레이션</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-
-        <li class="app-item" style="--tint:#ff9a5c">
-          <a class="app-card" href="./arena/">
-            <span class="app-icon" aria-hidden="true">🔥</span>
-            <span class="app-main">
-              <span class="app-head">
-                <span class="app-num">10</span>
-                <strong class="app-title">AI 4대장 토론 아레나</strong>
-              </span>
-              <span class="app-desc">17발언 · 23팩폭</span>
-              <span class="app-foot">
-                <span class="app-tags"><span class="tag">17발언</span><span class="tag">23팩폭</span></span>
-                <span class="app-go">바로 열기 <span class="app-arrow" aria-hidden="true">→</span></span>
-              </span>
-            </span>
-          </a>
-        </li>
-      </ol>
+      <ol class="app-grid" id="appGrid" aria-label="앱 목록"></ol>
+      <p class="empty" id="emptyState" hidden>찾는 앱이 없어. 다른 말로 검색하거나 <strong>전체</strong> 탭을 눌러 봐.</p>
+      <noscript><p class="empty">앱 목록을 보려면 자바스크립트를 켜 줘.</p></noscript>
     </section>
 
     <footer class="footer">
-      <p class="footer-title">2027 통합 런처 · v2.0.0</p>
+      <p class="footer-title">2027 통합 런처 · v2.1.0</p>
       <p class="footer-sub">홈 화면에 추가하면 오프라인에서도 바로 열려.</p>
     </footer>
   </main>
 
+  <script src="./apps.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
