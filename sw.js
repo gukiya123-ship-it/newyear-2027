@@ -3,7 +3,7 @@
  * - 하위 앱 경로(/audit-runner/ · /arena/ · /fm/ · /ifrs/ · /career/ · /fda/ · /audit-sim/)는 가로채지 않고 그대로 통과시킨다.
  */
 const CACHE_PREFIX = 'minkkung-2027-';
-const CACHE_NAME = CACHE_PREFIX + 'v2.1.3';
+const CACHE_NAME = CACHE_PREFIX + 'v2.1.4';
 
 /* 하위 앱 경로(스코프 기준 상대 경로). 여기 해당하면 이 SW는 손대지 않는다. */
 const SUB_APPS = [

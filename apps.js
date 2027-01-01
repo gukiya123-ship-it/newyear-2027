@@ -63,8 +63,8 @@ window.LAUNCHER_APPS = [
     version: 'v2.1.6',
     href: 'https://gukiya123-ship-it.github.io/cpa-6m-tracker/',
     apk: {
-      version: 'v1.0.6',
-      href: 'https://github.com/gukiya123-ship-it/cpa-6m-tracker/releases/download/android-v1.0.6/cpa6m-tracker-v1.0.6.apk',
+      version: 'v1.0.7',
+      href: 'https://github.com/gukiya123-ship-it/cpa-6m-tracker/releases/download/android-v1.0.7/cpa6m-tracker-v1.0.7.apk',
     },
     tags: ['25주', '루틴', '집중 감지', '위젯'],
     icon: '🗓️',
