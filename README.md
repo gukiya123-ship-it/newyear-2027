@@ -40,7 +40,7 @@
 | 14 | AI·자동화 | 💻 Code Studio | PWA | v1.3.4 | https://gukiya123-ship-it.github.io/code-studio/ |
 | 15 | AI·자동화 | 🖥️ PC 원격제어 | PWA | v3.5.14 (에이전트 v3.7.0) | https://gukiya123-ship-it.github.io/pc-remote/ |
 | 16 | AI·자동화 | 📣 꾸기 호출기 (NEW) | APK | v1.0.4 | https://gukiya123-ship-it.github.io/pickle-office/kkugiwake/KkugiWake-v1.0.4.apk |
-| 17 | AI·자동화 | 💬 TalkBridge (톡브릿지) | APK | v0.1.2 | https://gukiya123-ship-it.github.io/pickle-office/talkbridge/TalkBridge-v0.1.2.apk |
+| 17 | AI·자동화 | 💬 TalkBridge (톡브릿지) | APK | v0.1.3 | https://gukiya123-ship-it.github.io/pickle-office/talkbridge/TalkBridge-v0.1.3.apk |
 | 18 | AI·자동화 | 🌼 데이지 (폰유즈) | APK | v0.1.03 | https://github.com/gukiya123-ship-it/OpenPhoneUse/raw/refs/heads/release/v0.1.03-apk/OpenPhoneUse-v0.1.03.apk |
 | 19 | AI·자동화 | 🪂 SkyLive | APK | v1.0.3 | Google Drive 다운로드 (`pickle-office/skylive/latest.json`) |
 | 20 | 생활·도구 | 🌙 ClearDay | PWA | v1.2.0 | https://gukiya123-ship-it.github.io/clearday/ |
