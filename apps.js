@@ -44,10 +44,10 @@ window.LAUNCHER_APPS = [
   {
     id: 'cpa-2nd-ox',
     name: 'CPA 2차 O·△·X',
-    desc: '10개년 기출 428문항 O·△·X 전용 체크',
+    desc: '10개년 기출 428문항 O·△·X 전용 체크 · 이중 자동 저장',
     cat: 'cpa',
     types: ['PWA'],
-    version: 'v1.0.0',
+    version: 'v1.1.0',
     href: 'https://gukiya123-ship-it.github.io/cpa-2nd-ox/',
     tags: ['중급·재무·원가·감사', '세법·고급 선택', '기출 체크'],
     icon: '✅',

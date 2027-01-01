@@ -25,7 +25,7 @@
 | # | 카테고리 | 앱 | 타입 | 버전 | 주소 |
 |---|---------|----|------|------|------|
 | 01 | CPA 수험 | 🏆 CPA 풀이 | PWA | v1.4.0 | https://gukiya123-ship-it.github.io/cpa-study/ |
-| 02 | CPA 수험 | ✅ CPA 2차 O·△·X (NEW) | PWA | v1.0.0 | https://gukiya123-ship-it.github.io/cpa-2nd-ox/ |
+| 02 | CPA 수험 | ✅ CPA 2차 O·△·X (NEW) | PWA | v1.1.0 | https://gukiya123-ship-it.github.io/cpa-2nd-ox/ |
 | 03 | CPA 수험 | 🗓️ CPA 6개월 점검 | PWA + APK | PWA v2.1.6 · APK v1.0.6 | https://gukiya123-ship-it.github.io/cpa-6m-tracker/ · [APK](https://github.com/gukiya123-ship-it/cpa-6m-tracker/releases/download/android-v1.0.6/cpa6m-tracker-v1.0.6.apk) |
 | 04 | CPA 수험 | 📒 중급회계 마스터 | PWA | v1.0.1 | `./ifrs/` |
 | 05 | CPA 수험 | 📊 재무관리 마스터 | PWA | v1.0.1 | `./fm/` |
